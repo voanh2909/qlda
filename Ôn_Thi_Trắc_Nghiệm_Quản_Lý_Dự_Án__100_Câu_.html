@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Trắc Nghiệm Quản Lý Dự Án (100 Câu)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Be Vietnam Pro & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#4f46e5',
+              600: '#4338ca',
+              700: '#3730a3',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+    /* Tùy chỉnh thanh cuộn gọn gàng */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-800">
+
+  <!-- HEADER & THANH THỐNG KÊ TIẾN ĐỘ -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <!-- Logo & Tiêu đề -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-200 shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Ôn Thi Quản Lý Dự Án</h1>
+              <p class="text-xs text-slate-500">100 câu trắc nghiệm kèm giải thích chi tiết</p>
+            </div>
+          </div>
+
+          <!-- Nút mở bảng câu hỏi trên Mobile -->
+          <button id="mobileGridBtn" onclick="toggleMobileDrawer()" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+            </svg>
+            <span>Bảng 100 câu</span>
+          </button>
+        </div>
+
+        <!-- Thống kê tiến độ -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-4 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80">
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+            <span class="text-slate-500">Tổng:</span>
+            <span class="font-bold text-slate-800">100</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            <span class="text-slate-500">Đã đúng:</span>
+            <span id="statCorrect" class="font-bold text-emerald-600">0</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <span class="text-slate-500">Cần ôn:</span>
+            <span id="statWrong" class="font-bold text-rose-600">0</span>
+          </div>
+          <div class="flex-1 min-w-[110px] sm:w-36 flex items-center gap-2">
+            <div class="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+              <div id="progressBar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <span id="statPercent" class="text-xs font-bold text-indigo-600 min-w-[34px] text-right">0%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 CHẾ ĐỘ HỌC (TABS) -->
+      <div class="flex items-center gap-1.5 mt-3 overflow-x-auto pb-0.5">
+        <button onclick="switchMode('practice')" id="tab-practice" class="mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 shrink-0 bg-indigo-600 text-white shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+          </svg>
+          <span>1. Luyện tập từng câu</span>
+        </button>
+        <button onclick="switchMode('exam')" id="tab-exam" class="mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 shrink-0 bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>2. Thi thử bấm giờ</span>
+        </button>
+        <button onclick="switchMode('cram')" id="tab-cram" class="mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 shrink-0 bg-slate-100 text-slate-600 hover:bg-slate-200">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>3. Bảng ôn cấp tốc</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- THANH TÌM KIẾM & BỘ LỌC (HIỂN THỊ Ở CHẾ ĐỘ LUYỆN TẬP & ÔN CẤP TỐC) -->
+  <section id="filterBar" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pt-4">
+    <div class="bg-white p-3.5 rounded-2xl border border-slate-200/90 shadow-sm flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+      <!-- Bộ lọc chủ đề -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button onclick="setTopicFilter('all')" id="filter-all" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-indigo-50 text-indigo-700 border border-indigo-200">
+          Tất cả (100)
+        </button>
+        <button onclick="setTopicFilter('part1')" id="filter-part1" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+          Phần 1: Tổng quan & QLDA (50)
+        </button>
+        <button onclick="setTopicFilter('part2')" id="filter-part2" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">
+          Phần 2: Quản lý rủi ro (50)
+        </button>
+        <button onclick="setTopicFilter('review')" id="filter-review" class="filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 inline-flex items-center gap-1">
+          <span>Sai / Đánh dấu sao</span>
+          <span id="reviewCountBadge" class="px-1.5 py-0.2 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">0</span>
+        </button>
+      </div>
+
+      <!-- Ô tìm kiếm nhanh -->
+      <div class="relative flex-1 lg:max-w-xs">
+        <input
+          type="text"
+          id="searchInput"
+          oninput="handleSearch(this.value)"
+          placeholder="Tìm từ khóa: PERT, Gantt, EMV, Delphi..."
+          class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 flex-1">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- CỘT TRÁI: KHU VỰC HỌC TẬP / THI THỬ / ÔN CẤP TỐC -->
+      <div class="lg:col-span-8 space-y-4">
+
+        <!-- ==================== CHẾ ĐỘ 1: LUYỆN TẬP TỪNG CÂU ==================== -->
+        <div id="view-practice" class="space-y-4">
+          <!-- Thanh công cụ phụ của chế độ Luyện tập -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-white px-4 py-2.5 rounded-2xl border border-slate-200/90 shadow-sm">
+            <div class="flex items-center gap-2 text-xs text-slate-600">
+              <span class="font-semibold text-slate-800" id="practiceCounter">Câu 1 / 100</span>
+              <span class="hidden sm:inline text-slate-300">|</span>
+              <span class="hidden sm:inline text-slate-500">Phím tắt: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px]">A-D</kbd> chọn, <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-[11px]">←/→</kbd> chuyển câu</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="toggleShuffleQuestions()" id="btnShuffleQ" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition inline-flex items-center gap-1" title="Trộn thứ tự câu hỏi">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                <span>Trộn câu</span>
+              </button>
+              <button onclick="toggleShuffleOptions()" id="btnShuffleOpt" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition inline-flex items-center gap-1" title="Xáo trộn vị trí đáp án A, B, C, D">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+                <span>Trộn đáp án</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Thẻ Câu Hỏi Lớn -->
+          <div id="practiceCard" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 transition-all">
+            <!-- Nội dung sẽ được render bằng JS -->
+          </div>
+
+          <!-- Điều hướng Trước / Sau -->
+          <div class="flex items-center justify-between gap-3 pt-1">
+            <button onclick="prevQuestion()" id="btnPrevQ" class="px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm shadow-sm transition inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              <span>Câu trước</span>
+            </button>
+
+            <button onclick="jumpToNextUnanswered()" class="px-3.5 py-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold text-xs sm:text-sm transition">
+              Tới câu chưa làm →
+            </button>
+
+            <button onclick="nextQuestion()" id="btnNextQ" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-white font-semibold text-sm shadow-sm shadow-indigo-200 transition inline-flex items-center gap-2">
+              <span>Câu tiếp theo</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- ==================== CHẾ ĐỘ 2: THI THỬ BẤM GIỜ ==================== -->
+        <div id="view-exam" class="hidden space-y-4">
+          <!-- Màn hình thiết lập bài thi -->
+          <div id="examSetup" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-6">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <div class="max-w-md mx-auto space-y-2">
+              <h2 class="text-xl font-bold text-slate-900">Thi Thử Bấm Giờ</h2>
+              <p class="text-sm text-slate-500">Đề thi được lấy ngẫu nhiên từ ngân hàng 100 câu hỏi (cân đối giữa Phần 1 và Phần 2) và xáo trộn đáp án như thi thật.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto">
+              <button onclick="startMockExam(25, 20)" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-indigo-50/50 transition text-left group">
+                <div class="text-lg font-bold text-slate-900 group-hover:text-indigo-700">25 Câu</div>
+                <div class="text-xs text-slate-500 mt-1">Thời gian: 20 phút</div>
+                <div class="text-[11px] text-indigo-600 font-medium mt-2">Ôn nhanh →</div>
+              </button>
+              <button onclick="startMockExam(50, 40)" class="p-4 rounded-2xl border-2 border-indigo-500 bg-indigo-50/40 hover:bg-indigo-50 transition text-left group relative">
+                <span class="absolute -top-2.5 right-3 px-2 py-0.5 bg-indigo-600 text-white text-[10px] font-bold rounded-full">Đề chuẩn</span>
+                <div class="text-lg font-bold text-indigo-900">50 Câu</div>
+                <div class="text-xs text-slate-600 mt-1">Thời gian: 40 phút</div>
+                <div class="text-[11px] text-indigo-700 font-semibold mt-2">Bắt đầu thi →</div>
+              </button>
+              <button onclick="startMockExam(100, 75)" class="p-4 rounded-2xl border-2 border-slate-200 hover:border-indigo-600 hover:bg-indigo-50/50 transition text-left group">
+                <div class="text-lg font-bold text-slate-900 group-hover:text-indigo-700">100 Câu</div>
+                <div class="text-xs text-slate-500 mt-1">Thời gian: 75 phút</div>
+                <div class="text-[11px] text-indigo-600 font-medium mt-2">Tổng kiểm tra →</div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Màn hình đang làm bài thi -->
+          <div id="examActive" class="hidden space-y-4">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 sticky top-[105px] z-20">
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-sm inline-flex items-center gap-1.5 border border-rose-200">
+                  <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span id="examTimer">40:00</span>
+                </span>
+                <span class="text-xs sm:text-sm font-medium text-slate-600">
+                  Đã chọn: <strong id="examAnsweredCount" class="text-slate-900">0</strong>/<span id="examTotalCount">50</span>
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="confirmCancelExam()" class="px-3 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Hủy bài</button>
+                <button onclick="confirmSubmitExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                  Nộp bài & Chấm điểm
+                </button>
+              </div>
+            </div>
+
+            <div id="examQuestionsList" class="space-y-4"></div>
+          </div>
+
+          <!-- Màn hình kết quả thi -->
+          <div id="examResult" class="hidden space-y-5"></div>
+        </div>
+
+        <!-- ==================== CHẾ ĐỘ 3: BẢNG ÔN CẤP TỐC ==================== -->
+        <div id="view-cram" class="hidden space-y-4">
+          <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold text-slate-900">Chế độ đọc lướt & Học thuộc nhanh</h2>
+              <p class="text-xs text-slate-500">Hiển thị <span id="cramCount" class="font-bold text-indigo-600">100</span> câu theo bộ lọc hiện tại</p>
+            </div>
+            <button onclick="toggleCramReveal()" id="btnCramReveal" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+              <span>Ẩn đáp án để tự nhẩm</span>
+            </button>
+          </div>
+
+          <div id="cramList" class="space-y-3"></div>
+        </div>
+
+      </div>
+
+      <!-- CỘT PHẢI: BẢNG ĐIỀU HƯỚNG NHANH 100 CÂU (DESKTOP SIDEBAR) -->
+      <aside class="hidden lg:block lg:col-span-4 sticky top-[116px]">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900">Bảng điều hướng 100 câu</h3>
+            <button onclick="openResetModal()" class="text-xs font-medium text-rose-600 hover:text-rose-700 hover:underline">
+              Xóa tiến độ
+            </button>
+          </div>
+
+          <!-- Chú thích màu -->
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>
+              <span>Đã làm đúng</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span>
+              <span>Từng làm sai</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-100 border-2 border-amber-400 inline-block"></span>
+              <span>Đánh dấu sao</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+              <span>Chưa làm</span>
+            </div>
+          </div>
+
+          <!-- Lưới 100 ô số -->
+          <div id="desktopQuestionGrid" class="grid grid-cols-10 gap-1.5 max-h-[380px] overflow-y-auto pr-1"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- MOBILE DRAWER CHO BẢNG 100 CÂU -->
+  <div id="mobileDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div onclick="toggleMobileDrawer()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="fixed inset-x-0 bottom-0 bg-white rounded-t-3xl p-5 max-h-[82vh] flex flex-col shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Bảng điều hướng 100 câu</h3>
+          <p class="text-xs text-slate-500">Bấm vào số câu để chuyển nhanh</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button onclick="openResetModal()" class="text-xs font-semibold text-rose-600 px-2.5 py-1.5 rounded-lg bg-rose-50">Xóa tiến độ</button>
+          <button onclick="toggleMobileDrawer()" class="p-2 rounded-full bg-slate-100 text-slate-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-3 text-[11px] text-slate-600 py-2.5">
+        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></i> Đã đúng</span>
+        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-rose-500 inline-block"></i> Từng sai</span>
+        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded border-2 border-amber-400 inline-block"></i> Đánh dấu sao</span>
+        <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-300 inline-block"></i> Chưa làm</span>
+      </div>
+
+      <div id="mobileQuestionGrid" class="grid grid-cols-8 sm:grid-cols-10 gap-2 overflow-y-auto py-2"></div>
+    </div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN TÙY CHỈNH (THAY THẾ HOÀN TOÀN ALERT / CONFIRM) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeModal()" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 relative z-10 shadow-xl border border-slate-100 animate-fade-up space-y-4">
+      <h3 id="modalTitle" class="text-lg font-bold text-slate-900">Xác nhận</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 leading-relaxed">Bạn có chắc chắn muốn thực hiện thao tác này?</p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Hủy</button>
+        <button id="modalConfirmBtn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO NHANH -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg items-center gap-2 animate-fade-up">
+    <span id="toastIcon">✨</span>
+    <span id="toastText">Thông báo</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. NGÂN HÀNG DỮ LIỆU ĐẦY ĐỦ 100 CÂU HỎI QUẢN LÝ DỰ ÁN
+    // =========================================================================
+    const QUESTIONS_DATA = [
+      // --- PHẦN 1: TỔNG QUAN DỰ ÁN VÀ QUẢN LÝ DỰ ÁN (50 CÂU) ---
+      {
+        id: 1,
+        part: 1,
+        label: "Câu 1 (Phần 1)",
+        question: "Đặc điểm cơ bản nào sau đây giúp phân biệt dự án với hoạt động tác nghiệp thường xuyên?",
+        options: [
+          "Có quy trình thực hiện ổn định và lặp lại theo chu kỳ.",
+          "Có mục tiêu cụ thể, thời điểm bắt đầu và kết thúc xác định.",
+          "Được thực hiện thường xuyên nhằm duy trì hoạt động của tổ chức.",
+          "Có thể tiếp tục vô thời hạn nếu tổ chức còn nhu cầu."
+        ],
+        correct: 1,
+        explanation: "Dự án mang tính tạm thời (có thời điểm bắt đầu và kết thúc xác định) và hướng tới một mục tiêu cụ thể, khác với hoạt động tác nghiệp diễn ra thường xuyên, lặp lại để duy trì tổ chức."
+      },
+      {
+        id: 2,
+        part: 1,
+        label: "Câu 2 (Phần 1)",
+        question: "Yếu tố nào sau đây KHÔNG phải là đặc điểm cơ bản của một dự án?",
+        options: [
+          "Có mục tiêu xác định.",
+          "Có thời gian bắt đầu và kết thúc.",
+          "Có tính duy nhất nhất định.",
+          "Được thực hiện liên tục, không có thời điểm kết thúc."
+        ],
+        correct: 3,
+        explanation: "Hoạt động diễn ra liên tục, không có điểm kết thúc là đặc trưng của hoạt động tác nghiệp (vận hành), trái ngược hoàn toàn với tính tạm thời của dự án."
+      },
+      {
+        id: 3,
+        part: 1,
+        label: "Câu 3 (Phần 1)",
+        question: "Tính tạm thời của dự án được hiểu chính xác nhất là:",
+        options: [
+          "Dự án phải được hoàn thành trong thời gian ngắn.",
+          "Dự án chỉ sử dụng nhân sự trong thời gian ngắn hạn.",
+          "Dự án có thời điểm bắt đầu và kết thúc xác định.",
+          "Kết quả của dự án chỉ được sử dụng trong một khoảng thời gian ngắn."
+        ],
+        correct: 2,
+        explanation: "Tính tạm thời nghĩa là mọi dự án đều có điểm khởi đầu và điểm kết thúc rõ ràng (khi đạt mục tiêu hoặc bị hủy bỏ), không phụ thuộc thời gian kéo dài bao lâu hay sản phẩm tồn tại bao lâu."
+      },
+      {
+        id: 4,
+        part: 1,
+        label: "Câu 4 (Phần 1)",
+        question: "Tính duy nhất của dự án thể hiện ở điểm nào?",
+        options: [
+          "Mọi dự án đều phải sử dụng một quy trình hoàn toàn khác nhau.",
+          "Mỗi dự án chỉ được thực hiện một lần và không được lặp lại bất kỳ hoạt động nào.",
+          "Mọi dự án đều có mục tiêu và nguồn lực giống nhau.",
+          "Mỗi dự án có sản phẩm, kết quả hoặc điều kiện thực hiện mang những đặc điểm riêng."
+        ],
+        correct: 3,
+        explanation: "Dù có thể dùng chung một số quy trình chuẩn, mỗi dự án đều tạo ra sản phẩm, dịch vụ hoặc kết quả riêng biệt trong bối cảnh thời gian, địa điểm và nguồn lực khác nhau."
+      },
+      {
+        id: 5,
+        part: 1,
+        label: "Câu 5 (Phần 1)",
+        question: "Một doanh nghiệp triển khai hệ thống quản lý nhân sự mới trong thời gian 8 tháng. Lý do phù hợp nhất để xem hoạt động này là một dự án là:",
+        options: [
+          "Hệ thống được sử dụng bởi nhiều phòng ban.",
+          "Hoạt động có mục tiêu cụ thể, thời hạn và nguồn lực xác định.",
+          "Doanh nghiệp phải duy trì hệ thống sau khi triển khai.",
+          "Hoạt động có sự tham gia của nhân viên kỹ thuật."
+        ],
+        correct: 1,
+        explanation: "Hoạt động này hội đủ các yếu tố cốt lõi của một dự án: mục tiêu rõ ràng (triển khai hệ thống mới), thời hạn xác định (8 tháng) và nguồn lực giới hạn."
+      },
+      {
+        id: 6,
+        part: 1,
+        label: "Câu 6 (Phần 1)",
+        question: "Đặc điểm nào khiến việc quản lý dự án thường phức tạp hơn hoạt động tác nghiệp thông thường?",
+        options: [
+          "Dự án luôn có quy mô lớn hơn hoạt động tác nghiệp.",
+          "Dự án luôn sử dụng công nghệ mới và chưa từng được kiểm chứng.",
+          "Dự án có tính duy nhất, sự phụ thuộc giữa các công việc và nhiều yếu tố không chắc chắn.",
+          "Dự án không có quy trình kiểm soát và đánh giá kết quả."
+        ],
+        correct: 2,
+        explanation: "Do tính duy nhất (ít tiền lệ), mạng lưới công việc đan xen phụ thuộc và mức độ rủi ro cao nên dự án khó dự đoán và phức tạp hơn công việc lặp lại."
+      },
+      {
+        id: 7,
+        part: 1,
+        label: "Câu 7 (Phần 1)",
+        question: "Một dự án hoàn thành đúng thời hạn và không vượt ngân sách nhưng sản phẩm bàn giao không đáp ứng các yêu cầu quan trọng của khách hàng. Nhận định nào phù hợp nhất?",
+        options: [
+          "Dự án thành công vì đã đáp ứng hai ràng buộc thời gian và chi phí.",
+          "Dự án thành công nếu nhóm dự án đã hoàn thành toàn bộ công việc được giao.",
+          "Dự án không thể đánh giá vì không có thông tin về số lượng nhân sự.",
+          "Chưa thể xem là dự án thành công vì kết quả không đáp ứng yêu cầu và mục tiêu về chất lượng, phạm vi."
+        ],
+        correct: 3,
+        explanation: "Thành công của dự án phải cân bằng các ràng buộc về phạm vi, thời gian, chi phí, chất lượng và sự hài lòng của khách hàng. Không đạt chất lượng/yêu cầu cốt lõi đồng nghĩa dự án chưa thành công."
+      },
+      {
+        id: 8,
+        part: 1,
+        label: "Câu 8 (Phần 1)",
+        question: "Giai đoạn nào thường được thực hiện đầu tiên trong vòng đời dự án?",
+        options: [
+          "Lập kế hoạch dự án.",
+          "Thực hiện dự án.",
+          "Khởi đầu dự án.",
+          "Kết thúc dự án."
+        ],
+        correct: 2,
+        explanation: "Vòng đời dự án tiêu chuẩn gồm 4 giai đoạn theo thứ tự: Khởi đầu -> Lập kế hoạch -> Thực hiện -> Kết thúc."
+      },
+      {
+        id: 9,
+        part: 1,
+        label: "Câu 9 (Phần 1)",
+        question: "Hoạt động xác định mục tiêu, phạm vi sơ bộ và tính khả thi của dự án thường thuộc giai đoạn nào?",
+        options: [
+          "Khởi đầu.",
+          "Lập kế hoạch.",
+          "Thực hiện.",
+          "Kết thúc."
+        ],
+        correct: 0,
+        explanation: "Giai đoạn khởi đầu (Initiating) tập trung xác định nhu cầu, mục tiêu tổng quát, phạm vi sơ bộ, đánh giá tính khả thi và phê duyệt triển khai dự án."
+      },
+      {
+        id: 10,
+        part: 1,
+        label: "Câu 10 (Phần 1)",
+        question: "Nội dung chủ yếu của giai đoạn lập kế hoạch dự án là:",
+        options: [
+          "Nghiệm thu và bàn giao sản phẩm.",
+          "Tổ chức vận hành sản phẩm sau khi dự án kết thúc.",
+          "Đánh giá kết quả thực hiện so với mục tiêu ban đầu.",
+          "Xác định công việc, tiến độ, nguồn lực, chi phí và phương án quản lý."
+        ],
+        correct: 3,
+        explanation: "Lập kế hoạch (Planning) là bước chi tiết hóa danh mục công việc (WBS), lịch trình tiến độ, phân bổ nguồn lực, dự toán ngân sách và kế hoạch quản lý rủi ro/chất lượng."
+      },
+      {
+        id: 11,
+        part: 1,
+        label: "Câu 11 (Phần 1)",
+        question: "Trong giai đoạn thực hiện dự án, giám đốc dự án cần tập trung vào hoạt động nào?",
+        options: [
+          "Chỉ xác định lại mục tiêu ban đầu của dự án.",
+          "Tổ chức và điều phối nguồn lực để triển khai các công việc theo kế hoạch.",
+          "Chỉ lập dự toán chi phí cho các giai đoạn tiếp theo.",
+          "Chỉ thực hiện thủ tục nghiệm thu và kết thúc dự án."
+        ],
+        correct: 1,
+        explanation: "Ở giai đoạn thực hiện (Executing), trọng tâm của giám đốc dự án là điều phối nhân sự, nguồn lực, theo dõi tiến độ và giải quyết vấn đề để hoàn thành sản phẩm đúng kế hoạch."
+      },
+      {
+        id: 12,
+        part: 1,
+        label: "Câu 12 (Phần 1)",
+        question: "Một dự án bị chấm dứt trước khi hoàn thành do không còn đáp ứng được mục tiêu đầu tư. Đây là hình thức kết thúc nào?",
+        options: [
+          "Kết thúc thành công.",
+          "Kết thúc do chuyển giao.",
+          "Kết thúc do sáp nhập.",
+          "Kết thúc do thất bại hoặc bị hủy bỏ."
+        ],
+        correct: 3,
+        explanation: "Khi dự án dừng giữa chừng vì không còn khả thi, hết ngân sách hoặc không đạt mục tiêu đầu tư thì được xếp vào hình thức kết thúc do thất bại hoặc bị hủy bỏ."
+      },
+      {
+        id: 13,
+        part: 1,
+        label: "Câu 13 (Phần 1)",
+        question: "Quản lý dự án là quá trình:",
+        options: [
+          "Phân công công việc và theo dõi mức độ hoàn thành của từng thành viên.",
+          "Kiểm soát ngân sách và tiến độ trong quá trình triển khai.",
+          "Áp dụng kiến thức, kỹ năng, công cụ và kỹ thuật để thực hiện các hoạt động dự án nhằm đáp ứng yêu cầu đề ra.",
+          "Tổ chức nhân sự và xử lý các vấn đề phát sinh trong quá trình thực hiện."
+        ],
+        correct: 2,
+        explanation: "Đây là định nghĩa chuẩn của PMI (PMBOK): Quản lý dự án là việc áp dụng kiến thức, kỹ năng, công cụ và kỹ thuật vào các hoạt động dự án để đáp ứng các yêu cầu của dự án."
+      },
+      {
+        id: 14,
+        part: 1,
+        label: "Câu 14 (Phần 1)",
+        question: "Mục tiêu cơ bản của quản lý dự án là:",
+        options: [
+          "Tối đa hóa số lượng nhân sự tham gia dự án.",
+          "Đảm bảo tất cả công việc được thực hiện đồng thời.",
+          "Giảm tối đa thời gian lập kế hoạch và chuẩn bị dự án.",
+          "Đảm bảo dự án đáp ứng các mục tiêu về phạm vi, thời gian, chi phí và chất lượng."
+        ],
+        correct: 3,
+        explanation: "Mục tiêu cốt lõi của quản lý dự án là hoàn thành dự án trong phạm vi đã định, đúng tiến độ, trong ngân sách cho phép và đạt tiêu chuẩn chất lượng."
+      },
+      {
+        id: 15,
+        part: 1,
+        label: "Câu 15 (Phần 1)",
+        question: "Vai trò quan trọng nhất của giám đốc dự án là:",
+        options: [
+          "Trực tiếp thực hiện tất cả công việc chuyên môn của dự án.",
+          "Chỉ chịu trách nhiệm về ngân sách và chi phí.",
+          "Chỉ báo cáo kết quả thực hiện cho nhà tài trợ.",
+          "Tổ chức, điều phối và kiểm soát các hoạt động nhằm đạt mục tiêu dự án."
+        ],
+        correct: 3,
+        explanation: "Giám đốc dự án (PM) đóng vai trò nhạc trưởng: lập kế hoạch, tổ chức, dẫn dắt, điều phối các bên liên quan và kiểm soát tiến độ, chi phí, chất lượng để đạt mục tiêu chung."
+      },
+      {
+        id: 16,
+        part: 1,
+        label: "Câu 16 (Phần 1)",
+        question: "Kỹ năng giao tiếp có ý nghĩa quan trọng đối với giám đốc dự án vì:",
+        options: [
+          "Giúp loại bỏ hoàn toàn các rủi ro phát sinh.",
+          "Giúp truyền đạt thông tin, phối hợp các bên và giải quyết vấn đề phát sinh.",
+          "Giúp giảm nhu cầu lập kế hoạch và kiểm soát dự án.",
+          "Giúp giám đốc dự án không cần phân công nhiệm vụ."
+        ],
+        correct: 1,
+        explanation: "Giám đốc dự án dành phần lớn thời gian để giao tiếp; kỹ năng này giúp thông tin minh bạch, gắn kết đội ngũ, làm việc với khách hàng và tháo gỡ xung đột kịp thời."
+      },
+      {
+        id: 17,
+        part: 1,
+        label: "Câu 17 (Phần 1)",
+        question: "Khi các thành viên trong nhóm dự án xảy ra xung đột về phân công nhiệm vụ, giám đốc dự án nên:",
+        options: [
+          "Giữ nguyên phân công và yêu cầu các thành viên tự giải quyết.",
+          "Chuyển toàn bộ nhiệm vụ đang tranh chấp cho một thành viên.",
+          "Tạm dừng toàn bộ dự án cho đến khi các thành viên tự thống nhất.",
+          "Xác định nguyên nhân, trao đổi với các bên và thống nhất phương án giải quyết phù hợp."
+        ],
+        correct: 3,
+        explanation: "Giải quyết xung đột hiệu quả nhất là đối mặt trực tiếp với vấn đề (hợp tác giải quyết): tìm hiểu nguyên nhân gốc rễ, lắng nghe các bên và phân định lại vai trò rõ ràng."
+      },
+      {
+        id: 18,
+        part: 1,
+        label: "Câu 18 (Phần 1)",
+        question: "Nhiệm vụ cơ bản của nhóm dự án là:",
+        options: [
+          "Xác định lại mục tiêu dự án khi nhận thấy có khó khăn.",
+          "Chỉ báo cáo tình hình công việc cho giám đốc dự án.",
+          "Thực hiện các nhiệm vụ được phân công và phối hợp để đạt mục tiêu dự án.",
+          "Tự quyết định thay đổi phạm vi dự án khi cần thiết."
+        ],
+        correct: 2,
+        explanation: "Nhóm dự án chịu trách nhiệm trực tiếp triển khai các gói công việc chuyên môn được giao và phối hợp nhịp nhàng với nhau để tạo ra sản phẩm dự án."
+      },
+      {
+        id: 19,
+        part: 1,
+        label: "Câu 19 (Phần 1)",
+        question: "Yếu tố nào sau đây góp phần nâng cao hiệu quả phối hợp trong nhóm dự án?",
+        options: [
+          "Phân công nhiệm vụ linh hoạt nhưng không xác định người chịu trách nhiệm chính.",
+          "Hạn chế trao đổi thông tin để mỗi thành viên tập trung vào công việc riêng.",
+          "Cho phép mỗi thành viên tự xác định mục tiêu công việc của mình.",
+          "Xác định rõ trách nhiệm và duy trì giao tiếp hiệu quả."
+        ],
+        correct: 3,
+        explanation: "Khi mỗi người biết rõ vai trò, trách nhiệm của mình (như ma trận RACI) và kênh trao đổi thông tin thông suốt, nhóm sẽ tránh chồng chéo và phối hợp ăn ý."
+      },
+      {
+        id: 20,
+        part: 1,
+        label: "Câu 20 (Phần 1)",
+        question: "Một giám đốc dự án có chuyên môn kỹ thuật tốt nhưng thiếu kỹ năng lãnh đạo. Hạn chế này có thể dẫn đến:",
+        options: [
+          "Nhóm dự án giảm nhu cầu trao đổi vì các vấn đề kỹ thuật đã được giải quyết.",
+          "Các thành viên tự động phối hợp tốt hơn nhờ năng lực chuyên môn của giám đốc.",
+          "Khó khăn trong điều phối nhân sự, giải quyết xung đột và duy trì động lực nhóm.",
+          "Dự án vẫn đảm bảo tiến độ nếu ngân sách được cấp đầy đủ."
+        ],
+        correct: 2,
+        explanation: "Chuyên môn kỹ thuật chỉ giải quyết bài toán công nghệ; thiếu kỹ năng lãnh đạo khiến PM lúng túng khi dẫn dắt con người, tạo động lực và xử lý mâu thuẫn nội bộ."
+      },
+      {
+        id: 21,
+        part: 1,
+        label: "Câu 21 (Phần 1)",
+        question: "Trong quản lý dự án, việc phân công trách nhiệm rõ ràng giúp:",
+        options: [
+          "Loại bỏ hoàn toàn sự phụ thuộc giữa các công việc.",
+          "Giảm nhu cầu trao đổi thông tin giữa các thành viên.",
+          "Hạn chế chồng chéo nhiệm vụ và nâng cao trách nhiệm của từng thành viên.",
+          "Không cần giám sát kết quả công việc đã được giao."
+        ],
+        correct: 2,
+        explanation: "Phân công trách nhiệm rõ ràng giúp không ai đùn đẩy trách nhiệm, tránh hai người làm trùng một việc hoặc bỏ sót đầu việc."
+      },
+      {
+        id: 22,
+        part: 1,
+        label: "Câu 22 (Phần 1)",
+        question: "Khi dự án có sự thay đổi về yêu cầu từ đơn vị sử dụng, giám đốc dự án cần:",
+        options: [
+          "Chấp nhận ngay yêu cầu mới để đảm bảo sự hài lòng của người sử dụng.",
+          "Đánh giá tác động của thay đổi đến phạm vi, thời gian, chi phí và nguồn lực trước khi quyết định.",
+          "Từ chối mọi yêu cầu thay đổi vì có thể ảnh hưởng đến tiến độ.",
+          "Tự điều chỉnh kế hoạch thực hiện mà không cần thông báo cho các bên liên quan."
+        ],
+        correct: 1,
+        explanation: "Theo quy trình kiểm soát thay đổi tích hợp, mọi đề xuất thay đổi phải được phân tích tác động lên các ràng buộc (phạm vi, tiến độ, chi phí, nguồn lực) trước khi phê duyệt."
+      },
+      {
+        id: 23,
+        part: 1,
+        label: "Câu 23 (Phần 1)",
+        question: "Biểu đồ Gantt thường được sử dụng để:",
+        options: [
+          "Phân tích xác suất hoàn thành từng công việc.",
+          "Xác định chi phí tối ưu cho toàn bộ dự án.",
+          "Biểu diễn công việc theo trục thời gian và theo dõi tiến độ thực hiện.",
+          "Xác định chính xác các rủi ro có thể phát sinh trong dự án."
+        ],
+        correct: 2,
+        explanation: "Biểu đồ Gantt là công cụ trực quan dạng thanh ngang thể hiện danh sách công việc, thời điểm bắt đầu/kết thúc và tiến độ thực tế so với kế hoạch."
+      },
+      {
+        id: 24,
+        part: 1,
+        label: "Câu 24 (Phần 1)",
+        question: "Trong biểu đồ Gantt, trục ngang thường biểu diễn:",
+        options: [
+          "Các công việc hoặc nhiệm vụ của dự án.",
+          "Các nguồn lực được phân bổ cho từng công việc.",
+          "Mức độ ưu tiên của các công việc.",
+          "Thời gian thực hiện dự án."
+        ],
+        correct: 3,
+        explanation: "Trên biểu đồ Gantt chuẩn, trục tung (dọc) liệt kê các công việc hoặc nhiệm vụ, còn trục hoành (ngang) biểu diễn mốc thời gian thực hiện dự án (ngày, tuần, tháng)."
+      },
+      {
+        id: 25,
+        part: 1,
+        label: "Câu 25 (Phần 1)",
+        question: "Ưu điểm nổi bật của biểu đồ Gantt là:",
+        options: [
+          "Thể hiện trực quan thời gian bắt đầu, kết thúc và thời lượng công việc.",
+          "Xác định đầy đủ mọi quan hệ phụ thuộc phức tạp trong dự án.",
+          "Tự động xác định xác suất hoàn thành dự án theo phân phối chuẩn.",
+          "Thay thế hoàn toàn các công cụ lập kế hoạch và kiểm soát khác."
+        ],
+        correct: 0,
+        explanation: "Biểu đồ Gantt rất dễ đọc, dễ hiểu và trực quan hóa nhanh chóng lịch trình bắt đầu, kết thúc và độ dài từng đầu việc."
+      },
+      {
+        id: 26,
+        part: 1,
+        label: "Câu 26 (Phần 1)",
+        question: "Hạn chế của biểu đồ Gantt khi áp dụng cho dự án có nhiều công việc phụ thuộc lẫn nhau là:",
+        options: [
+          "Không thể biểu diễn thời điểm bắt đầu và kết thúc của công việc.",
+          "Không thể thể hiện thời lượng của từng công việc.",
+          "Khó thể hiện đầy đủ và rõ ràng các mối quan hệ phụ thuộc phức tạp giữa các công việc.",
+          "Không thể cập nhật tiến độ khi thời gian thực hiện thay đổi."
+        ],
+        correct: 2,
+        explanation: "Với dự án lớn có nhiều công việc đan xen, các đường nối phụ thuộc trên biểu đồ Gantt trở nên rối rắm, khó nhìn rõ đường găng hơn so với sơ đồ mạng PERT/CPM."
+      },
+      {
+        id: 27,
+        part: 1,
+        label: "Câu 27 (Phần 1)",
+        question: "Khi một công việc trên biểu đồ Gantt bị chậm tiến độ, nhà quản lý nên:",
+        options: [
+          "Xóa công việc khỏi biểu đồ để tránh ảnh hưởng đến kế hoạch chung.",
+          "Tăng ngân sách cho công việc mà không cần xem xét nguyên nhân.",
+          "Giữ nguyên kế hoạch vì các công việc khác vẫn đang được thực hiện.",
+          "Đánh giá ảnh hưởng đến các công việc liên quan và điều chỉnh kế hoạch nếu cần."
+        ],
+        correct: 3,
+        explanation: "Khi một công việc bị trễ, cần đánh giá xem nó có kéo trễ các công việc kế tiếp hoặc mốc hoàn thành dự án hay không để tái phân bổ nguồn lực hoặc điều chỉnh lịch trình."
+      },
+      {
+        id: 28,
+        part: 1,
+        label: "Câu 28 (Phần 1)",
+        question: "PERT là phương pháp được sử dụng chủ yếu để:",
+        options: [
+          "Quản lý chất lượng sản phẩm và kiểm soát lỗi kỹ thuật.",
+          "Lập kế hoạch và phân tích tiến độ dự án trong điều kiện thời gian thực hiện công việc có tính không chắc chắn.",
+          "Phân bổ nhân sự và xác định cơ cấu tổ chức dự án.",
+          "Xác định chi phí cố định và chi phí biến đổi của doanh nghiệp."
+        ],
+        correct: 1,
+        explanation: "PERT sử dụng 3 mức ước lượng thời gian (lạc quan, khả dĩ nhất, bi quan) để lập và kiểm soát tiến độ dự án khi thời gian thực hiện công việc mang tính không chắc chắn."
+      },
+      {
+        id: 29,
+        part: 1,
+        label: "Câu 29 (Phần 1)",
+        question: "Trong sơ đồ mạng PERT theo cách biểu diễn AOA, công việc và sự kiện được thể hiện như thế nào?",
+        options: [
+          "Công việc là nút, sự kiện là mũi tên.",
+          "Cả công việc và sự kiện đều được biểu diễn bằng nút.",
+          "Công việc là mũi tên có hướng, sự kiện là nút.",
+          "Công việc là đường găng, sự kiện là thời gian dự trữ."
+        ],
+        correct: 2,
+        explanation: "AOA (Activity-on-Arrow) biểu diễn công việc bằng các mũi tên có hướng, còn các nút (vòng tròn) biểu diễn sự kiện bắt đầu hoặc kết thúc công việc."
+      },
+      {
+        id: 30,
+        part: 1,
+        label: "Câu 30 (Phần 1)",
+        question: "Trong sơ đồ mạng PERT theo AOA, mũi tên giả (dummy activity) có đặc điểm nào sau đây?",
+        options: [
+          "Biểu diễn một công việc có thời lượng rất ngắn và không cần phân bổ nhân lực.",
+          "Biểu diễn công việc dự phòng có thể thực hiện khi phát sinh rủi ro.",
+          "Biểu diễn công việc có thời lượng bằng 0 nhưng vẫn cần tính chi phí thực hiện.",
+          "Có thời lượng bằng 0, không đại diện cho công việc thực tế và được sử dụng để thể hiện đúng quan hệ phụ thuộc."
+        ],
+        correct: 3,
+        explanation: "Mũi tên giả (nét đứt) có thời gian và chi phí bằng 0, không tiêu tốn nguồn lực, chỉ dùng để biểu diễn đúng ràng buộc thứ tự logic giữa các công việc."
+      },
+      {
+        id: 31,
+        part: 1,
+        label: "Câu 31 (Phần 1)",
+        question: "Trong PERT, ba ước lượng thời gian của một công việc gồm:",
+        options: [
+          "Thời gian lạc quan, thời gian khả dĩ nhất và thời gian bi quan.",
+          "Thời gian bắt đầu sớm, thời gian bắt đầu muộn và thời gian kết thúc.",
+          "Thời gian tối thiểu, thời gian trung bình và thời gian tối đa của dự án.",
+          "Thời gian dự kiến, thời gian dự trữ và thời gian thực tế."
+        ],
+        correct: 0,
+        explanation: "Ba thông số ước lượng thời gian của mỗi công việc trong PERT là: thời gian lạc quan (a), thời gian khả dĩ nhất (m) và thời gian bi quan (b)."
+      },
+      {
+        id: 32,
+        part: 1,
+        label: "Câu 32 (Phần 1)",
+        question: "Đường găng của dự án là:",
+        options: [
+          "Đường có số lượng công việc ít nhất trong mạng dự án.",
+          "Đường có tổng chi phí thực hiện lớn nhất.",
+          "Đường có nhiều công việc sử dụng nguồn lực nhất.",
+          "Đường có tổng thời gian thực hiện dài nhất từ sự kiện bắt đầu đến sự kiện kết thúc."
+        ],
+        correct: 3,
+        explanation: "Đường găng (Critical Path) là chuỗi công việc nối từ đầu đến cuối dự án có tổng thời gian dài nhất, quyết định thời gian hoàn thành sớm nhất của toàn dự án."
+      },
+      {
+        id: 33,
+        part: 1,
+        label: "Câu 33 (Phần 1)",
+        question: "Trong mạng PERT, một công việc nằm trên đường găng thường có độ dự trữ toàn phần (Total Float) bằng:",
+        options: [
+          "Bằng thời lượng của chính công việc đó.",
+          "Bằng 0.",
+          "Bằng thời gian dự trữ tự do của công việc kế tiếp.",
+          "Bằng tổng thời gian hoàn thành dự án."
+        ],
+        correct: 1,
+        explanation: "Các công việc nằm trên đường găng không có thời gian dự trữ (TF = 0); nếu bất kỳ công việc găng nào bị chậm thì toàn bộ dự án sẽ bị chậm theo."
+      },
+      {
+        id: 34,
+        part: 1,
+        label: "Câu 34 (Phần 1)",
+        question: "Một công việc có độ dự trữ tự do (Free Float) bằng 0 nhưng độ dự trữ toàn phần (Total Float) lớn hơn 0. Nhận định nào đúng?",
+        options: [
+          "Công việc chắc chắn nằm trên đường găng.",
+          "Công việc có thể chậm tùy ý mà không ảnh hưởng đến dự án.",
+          "Nếu công việc bị chậm, thời điểm sớm của sự kiện kết thúc có thể bị ảnh hưởng, nhưng dự án chưa chắc bị chậm nếu vẫn nằm trong độ dự trữ toàn phần.",
+          "Công việc không có quan hệ phụ thuộc với các công việc khác."
+        ],
+        correct: 2,
+        explanation: "FF = 0 nghĩa là công việc trễ sẽ đẩy lùi thời điểm bắt đầu sớm của công việc kế tiếp, nhưng vì TF > 0 nên tiến độ chung toàn dự án vẫn chưa bị trễ nếu mức trễ không vượt quá TF."
+      },
+      {
+        id: 35,
+        part: 1,
+        label: "Câu 35 (Phần 1)",
+        question: "Trong mạng Pert, hai công việc A và B cùng kết thúc tại một sự kiện, còn công việc C chỉ được bắt đầu sau khi cả A và B hoàn thành. Cách biểu diễn phù hợp nhất là:",
+        options: [
+          "Cho công việc C bắt đầu từ sự kiện kết thúc của A, không cần xét B.",
+          "Cho công việc C bắt đầu từ sự kiện kết thúc của B, không cần xét A.",
+          "Tạo hai công việc C riêng biệt, một sau A và một sau B.",
+          "Cho A và B cùng dẫn đến sự kiện mà từ đó C bắt đầu."
+        ],
+        correct: 3,
+        explanation: "Theo quy tắc mạng PERT, một sự kiện chỉ hoàn thành khi mọi mũi tên công việc đi vào nó hoàn thành; do đó C xuất phát từ sự kiện chung cuối A và B sẽ đảm bảo C chỉ chạy sau khi cả hai xong."
+      },
+      {
+        id: 36,
+        part: 1,
+        label: "Câu 36 (Phần 1)",
+        question: "Theo công thức PERT, thời gian kỳ vọng của một công việc được tính bằng:",
+        options: [
+          "(a + m + b) / 3",
+          "(a + b) / 2",
+          "(a + 4m + b) / 6",
+          "(4a + m + b) / 6"
+        ],
+        correct: 2,
+        explanation: "Công thức chuẩn tính thời gian kỳ vọng theo phân phối Beta trong PERT là: te = (a + 4m + b) / 6, trong đó a là lạc quan, m là khả dĩ nhất, b là bi quan."
+      },
+      {
+        id: 37,
+        part: 1,
+        label: "Câu 37 (Phần 1)",
+        question: "Một công việc có thời gian lạc quan là 2 ngày, thời gian khả dĩ nhất là 5 ngày và thời gian bi quan là 8 ngày. Thời gian kỳ vọng của công việc là:",
+        options: [
+          "4 ngày.",
+          "6 ngày.",
+          "7 ngày.",
+          "5 ngày."
+        ],
+        correct: 3,
+        explanation: "Áp dụng công thức PERT: te = (2 + 4×5 + 8) / 6 = 30 / 6 = 5 ngày."
+      },
+      {
+        id: 38,
+        part: 1,
+        label: "Câu 38 (Phần 1)",
+        question: "Cho công việc (i-j) có ts(i) = 3 ngày, tm(i) = 5 ngày, ts(j) = 12 ngày, tm(j) = 15 ngày, thời lượng tij = 4 ngày. Độ dự trữ toàn phần (Total Float) của công việc (i-j) bằng:",
+        options: [
+          "5 ngày.",
+          "6 ngày.",
+          "7 ngày.",
+          "8 ngày."
+        ],
+        correct: 3,
+        explanation: "Công thức độ dự trữ toàn phần: TF = tm(j) - ts(i) - tij = 15 - 3 - 4 = 8 ngày."
+      },
+      {
+        id: 39,
+        part: 1,
+        label: "Câu 39 (Phần 1)",
+        question: "Với dữ liệu ts(i) = 3 ngày, tm(i) = 5 ngày, ts(j) = 12 ngày, tm(j) = 15 ngày, thời lượng tij = 4 ngày. Độ dự trữ tự do (Free Float) của công việc (i-j) bằng:",
+        options: [
+          "3 ngày.",
+          "5 ngày.",
+          "6 ngày.",
+          "8 ngày."
+        ],
+        correct: 1,
+        explanation: "Công thức độ dự trữ tự do: FF = ts(j) - ts(i) - tij = 12 - 3 - 4 = 5 ngày."
+      },
+      {
+        id: 40,
+        part: 1,
+        label: "Câu 40 (Phần 1)",
+        question: "Với dữ liệu ts(i) = 3 ngày, tm(i) = 5 ngày, ts(j) = 12 ngày, tm(j) = 15 ngày, thời lượng tij = 4 ngày. Độ dự trữ toàn phần (Total Float) của công việc (i-j) bằng:",
+        options: [
+          "5 ngày.",
+          "6 ngày.",
+          "7 ngày.",
+          "8 ngày."
+        ],
+        correct: 3,
+        explanation: "(Câu hỏi lặp lại chỉ số TF trong bộ đề gốc) Áp dụng công thức TF = tm(j) - ts(i) - tij = 15 - 3 - 4 = 8 ngày."
+      },
+      {
+        id: 41,
+        part: 1,
+        label: "Câu 41 (Phần 1)",
+        question: "Với dữ liệu ts(i) = 3 ngày, tm(i) = 5 ngày, ts(j) = 12 ngày, tm(j) = 15 ngày, thời lượng tij = 4 ngày. Độ dự trữ độc lập (Independent Float) của công việc (i-j) bằng:",
+        options: [
+          "1 ngày.",
+          "2 ngày.",
+          "3 ngày.",
+          "5 ngày."
+        ],
+        correct: 2,
+        explanation: "Công thức độ dự trữ độc lập: IF = ts(j) - tm(i) - tij = 12 - 5 - 4 = 3 ngày."
+      },
+      {
+        id: 42,
+        part: 1,
+        label: "Câu 42 (Phần 1)",
+        question: "Một mạng PERT có các công việc: A(1-2) = 4 ngày, B(1-3) = 6 ngày, C(2-4) = 5 ngày, D(3-4) = 2 ngày. Thời gian hoàn thành sớm nhất của dự án là:",
+        options: [
+          "8 ngày.",
+          "10 ngày.",
+          "9 ngày.",
+          "11 ngày."
+        ],
+        correct: 2,
+        explanation: "Dự án có 2 nhánh: nhánh 1–2–4 mất 4 + 5 = 9 ngày; nhánh 1–3–4 mất 6 + 2 = 8 ngày. Đường găng dài nhất là 9 ngày nên thời gian hoàn thành sớm nhất của dự án là 9 ngày."
+      },
+      {
+        id: 43,
+        part: 1,
+        label: "Câu 43 (Phần 1)",
+        question: "Với mạng PERT ở câu 42 (A(1-2)=4, B(1-3)=6, C(2-4)=5, D(3-4)=2), thời điểm muộn nhất của sự kiện 3 là bao nhiêu?",
+        options: [
+          "5 ngày.",
+          "6 ngày.",
+          "8 ngày.",
+          "7 ngày."
+        ],
+        correct: 3,
+        explanation: "Thời điểm muộn của sự kiện kết thúc (sự kiện 4) là 9 ngày. Tính ngược qua công việc D (2 ngày) nối từ sự kiện 3 đến 4: tm(3) = 9 - 2 = 7 ngày."
+      },
+      {
+        id: 44,
+        part: 1,
+        label: "Câu 44 (Phần 1)",
+        question: "Một mạng PERT có ba đường đi từ sự kiện bắt đầu đến sự kiện kết thúc với tổng thời lượng lần lượt là 18 ngày, 21 ngày và 19 ngày. Nhà quản lý rút ngắn một công việc nằm trên đường đi dài 21 ngày thêm 4 ngày. Giả sử hai đường còn lại không thay đổi, thời gian hoàn thành dự án sau khi rút ngắn là:",
+        options: [
+          "17 ngày.",
+          "18 ngày.",
+          "19 ngày.",
+          "21 ngày."
+        ],
+        correct: 2,
+        explanation: "Khi rút ngắn 4 ngày, đường thứ hai giảm từ 21 xuống còn 17 ngày. Lúc này đường dài nhất trong mạng là đường thứ ba (19 ngày), nên thời gian hoàn thành dự án là 19 ngày."
+      },
+      {
+        id: 45,
+        part: 1,
+        label: "Câu 45 (Phần 1)",
+        question: "Một dự án có hai đường đi: Đường A-B-D: (4+6+5 = 15) ngày; Đường A-C-D: (4+8+5 = 17) ngày. Nếu công việc C được rút ngắn 2 ngày, kết quả nào sau đây đúng?",
+        options: [
+          "Thời gian dự án giảm còn 13 ngày.",
+          "Thời gian dự án giảm còn 15 ngày và xuất hiện hai đường găng.",
+          "Thời gian dự án vẫn là 17 ngày vì chỉ một công việc được rút ngắn.",
+          "Thời gian dự án giảm còn 14 ngày và chỉ còn đường A-B-D là đường găng."
+        ],
+        correct: 1,
+        explanation: "Rút ngắn C đi 2 ngày làm đường A-C-D giảm từ 17 xuống 15 ngày, bằng đúng thời lượng đường A-B-D (15 ngày). Do đó dự án hoàn thành trong 15 ngày và cả hai đường đều là đường găng."
+      },
+      {
+        id: 46,
+        part: 1,
+        label: "Câu 46 (Phần 1)",
+        question: "Một công việc không nằm trên đường găng có độ dự trữ toàn phần là 4 ngày. Nếu công việc này bị chậm 6 ngày so với kế hoạch và không có biện pháp điều chỉnh khác, dự án sẽ:",
+        options: [
+          "Không bị ảnh hưởng vì công việc không nằm trên đường găng.",
+          "Bị chậm 6 ngày.",
+          "Bị chậm 4 ngày.",
+          "Bị chậm 2 ngày."
+        ],
+        correct: 3,
+        explanation: "Công việc được phép chậm tối đa 4 ngày (TF = 4) mà không ảnh hưởng tiến độ chung. Vì chậm 6 ngày nên vượt quỹ dự trữ: 6 - 4 = 2 ngày, làm dự án chậm 2 ngày."
+      },
+      {
+        id: 47,
+        part: 1,
+        label: "Câu 47 (Phần 1)",
+        question: "Một dự án có hai đường đi: Đường A-B-D: (5+6+4 = 15) ngày; Đường A-C-D: (5+8+4 = 17) ngày. Nếu công việc C được rút ngắn 2 ngày, thời gian hoàn thành dự án và số đường găng sau khi điều chỉnh là:",
+        options: [
+          "15 ngày, chỉ có đường A-B-D là đường găng.",
+          "17 ngày, có hai đường găng.",
+          "16 ngày, chỉ có đường A-C-D là đường găng.",
+          "15 ngày, có hai đường găng."
+        ],
+        correct: 3,
+        explanation: "Khi C giảm 2 ngày (từ 8 xuống 6 ngày), đường A-C-D còn 5 + 6 + 4 = 15 ngày, bằng với đường A-B-D (15 ngày). Thời gian dự án giảm còn 15 ngày và xuất hiện 2 đường găng."
+      },
+      {
+        id: 48,
+        part: 1,
+        label: "Câu 48 (Phần 1)",
+        question: "Một công việc có chi phí bình thường là 10 triệu đồng, chi phí khi rút ngắn tối đa là 16 triệu đồng. Thời gian bình thường là 6 ngày, thời gian rút ngắn tối đa là 3 ngày. Chi phí tăng thêm để rút ngắn một ngày là:",
+        options: [
+          "1 triệu đồng.",
+          "2 triệu đồng.",
+          "3 triệu đồng.",
+          "6 triệu đồng."
+        ],
+        correct: 1,
+        explanation: "Số ngày rút ngắn tối đa là 6 - 3 = 3 ngày với tổng chi phí tăng thêm là 16 - 10 = 6 triệu đồng. Vậy chi phí tăng thêm để rút ngắn 1 ngày = 6 / 3 = 2 triệu đồng."
+      },
+      {
+        id: 49,
+        part: 1,
+        label: "Câu 49 (Phần 1)",
+        question: "Một dự án có hai đường đi với tổng thời lượng lần lượt là 20 ngày và 16 ngày. Nhà quản lý rút ngắn một công việc chỉ thuộc đường đi thứ hai thêm 3 ngày. Giả sử không có thay đổi nào khác, thời gian hoàn thành dự án sẽ:",
+        options: [
+          "Giảm từ 20 ngày xuống 17 ngày.",
+          "Giảm từ 20 ngày xuống 13 ngày.",
+          "Không thay đổi, vẫn là 20 ngày.",
+          "Tăng từ 20 ngày lên 23 ngày."
+        ],
+        correct: 2,
+        explanation: "Đường găng dài 20 ngày quyết định thời gian hoàn thành dự án. Việc rút ngắn công việc không nằm trên đường găng (đường 16 ngày) không làm giảm tổng thời gian của dự án."
+      },
+      {
+        id: 50,
+        part: 1,
+        label: "Câu 50 (Phần 1)",
+        question: "Một công việc có ts(i) = 4 ngày, tm(i) = 7 ngày, ts(j) = 13 ngày, tm(j) = 16 ngày, thời lượng công việc tij = 5 ngày. Độ dự trữ độc lập (Independent Float) của công việc (i-j) bằng:",
+        options: [
+          "0 ngày.",
+          "2 ngày.",
+          "3 ngày.",
+          "1 ngày."
+        ],
+        correct: 3,
+        explanation: "Áp dụng công thức độ dự trữ độc lập: IF = ts(j) - tm(i) - tij = 13 - 7 - 5 = 1 ngày."
+      },
+
+      // --- PHẦN 2: QUẢN LÝ RỦI RO DỰ ÁN (50 CÂU: ID 51 -> 100) ---
+      {
+        id: 51,
+        part: 2,
+        label: "Câu 1 (Phần Rủi ro)",
+        question: "Tại sao mọi dự án CNTT, bất kể quy mô và mức độ phức tạp, đều cần thực hiện quản lý rủi ro?",
+        options: [
+          "Vì mọi dự án CNTT đều có khả năng phát sinh sự cố kỹ thuật cần được xử lý trong quá trình triển khai.",
+          "Vì mọi dự án đều tồn tại những yếu tố không chắc chắn có thể ảnh hưởng đến mục tiêu về phạm vi, tiến độ, chi phí và chất lượng.",
+          "Vì mọi dự án CNTT đều phải sử dụng một quy trình quản lý rủi ro giống nhau để bảo đảm tính thống nhất.",
+          "Vì quản lý rủi ro là hoạt động chủ yếu nhằm xử lý các sự cố đã phát sinh và hạn chế thiệt hại sau sự cố."
+        ],
+        correct: 1,
+        explanation: "Bản chất của mọi dự án là hướng tới tương lai và mang tính duy nhất nên luôn tồn tại sự không chắc chắn; quản lý rủi ro giúp bảo vệ các mục tiêu cốt lõi của dự án."
+      },
+      {
+        id: 52,
+        part: 2,
+        label: "Câu 2 (Phần Rủi ro)",
+        question: "Theo cách tiếp cận phổ biến trong quản lý dự án, hai thành phần chính được sử dụng để đánh giá mức độ của một rủi ro là gì?",
+        options: [
+          "Mức độ thiệt hại tài chính và thời gian cần thiết để khắc phục.",
+          "Xác suất xảy ra và mức độ tác động nếu rủi ro xảy ra.",
+          "Nguyên nhân phát sinh và mức độ kiểm soát của người quản lý dự án.",
+          "Thời điểm có thể xảy ra và số lượng nguồn lực cần thiết để ứng phó."
+        ],
+        correct: 1,
+        explanation: "Mức độ nghiêm trọng của rủi ro được đo lường thông qua hai chiều cốt lõi: khả năng/xác suất xảy ra (Probability) và mức độ tác động/hậu quả (Impact)."
+      },
+      {
+        id: 53,
+        part: 2,
+        label: "Câu 3 (Phần Rủi ro)",
+        question: "Mục tiêu chính của quản lý rủi ro dự án là gì?",
+        options: [
+          "Loại bỏ các mối đe dọa có khả năng ảnh hưởng đến mục tiêu dự án trước khi chúng xảy ra.",
+          "Giảm thiểu chi phí dự phòng bằng cách tập trung nguồn lực vào những rủi ro có khả năng xảy ra cao.",
+          "Tăng khả năng và tác động tích cực của cơ hội, đồng thời giảm khả năng và tác động tiêu cực của các mối đe dọa.",
+          "Chuyển trách nhiệm quản lý các rủi ro có ảnh hưởng lớn sang các nhà thầu và đối tác bên ngoài."
+        ],
+        correct: 2,
+        explanation: "Theo chuẩn quản lý dự án, rủi ro gồm cả rủi ro tiêu cực (mối đe dọa) và rủi ro tích cực (cơ hội), nên mục tiêu của quản lý rủi ro là tối đa hóa cơ hội và tối thiểu hóa đe dọa."
+      },
+      {
+        id: 54,
+        part: 2,
+        label: "Câu 4 (Phần Rủi ro)",
+        question: "Một doanh nghiệp dự định triển khai hệ thống ERP có quy mô lớn, tích hợp nhiều phòng ban. Ban lãnh đạo lo ngại dự án có nhiều rủi ro nên cân nhắc không triển khai. Nhận định nào sau đây phù hợp nhất với nguyên tắc quản lý rủi ro?",
+        options: [
+          "Nên hoãn dự án cho đến khi các rủi ro quan trọng được loại bỏ hoàn toàn.",
+          "Nên lựa chọn phương án triển khai có xác suất thất bại thấp nhất, không cần xem xét lợi ích kỳ vọng.",
+          "Cần đánh giá mức độ rủi ro, khả năng kiểm soát, mức độ chấp nhận rủi ro và lợi ích kỳ vọng trước khi quyết định.",
+          "Nên chuyển phần lớn công việc cho nhà thầu có kinh nghiệm để giảm trách nhiệm quản lý rủi ro của doanh nghiệp."
+        ],
+        correct: 2,
+        explanation: "Quản lý rủi ro không phải là trốn tránh mọi cơ hội có rủi ro, mà là phân tích toàn diện giữa mức độ rủi ro, năng lực kiểm soát, khẩu vị rủi ro và lợi ích mang lại để ra quyết định sáng suốt."
+      },
+      {
+        id: 55,
+        part: 2,
+        label: "Câu 5 (Phần Rủi ro)",
+        question: "Tại sao mức độ và phạm vi quản lý rủi ro cần được điều chỉnh giữa các dự án CNTT?",
+        options: [
+          "Vì mỗi dự án có quy mô, độ phức tạp, mức độ quan trọng, môi trường triển khai và khả năng chấp nhận rủi ro khác nhau.",
+          "Vì dự án có ngân sách lớn thường có đủ nguồn lực dự phòng nên không cần đánh giá rủi ro chi tiết như dự án nhỏ.",
+          "Vì dự án có nhiều thành viên cần quản lý rủi ro định lượng, còn dự án ít thành viên chỉ cần quản lý rủi ro định tính.",
+          "Vì dự án sử dụng công nghệ quen thuộc chỉ cần nhận diện rủi ro ở giai đoạn khởi động, không cần theo dõi trong quá trình thực hiện."
+        ],
+        correct: 0,
+        explanation: "Quy trình quản lý rủi ro cần được điều chỉnh (may đo) cho phù hợp với quy mô, mức độ phức tạp, tầm quan trọng và khả năng chịu đựng rủi ro của từng dự án cụ thể."
+      },
+      {
+        id: 56,
+        part: 2,
+        label: "Câu 6 (Phần Rủi ro)",
+        question: "Một tổ chức thường chỉ xử lý vấn đề sau khi sự cố xảy ra, thay vì chủ động nhận diện và chuẩn bị biện pháp ứng phó. Cách tiếp cận này gần nhất với khái niệm nào?",
+        options: [
+          "Quản lý rủi ro chủ động (Proactive Risk Management), vì tổ chức đã tập trung xử lý các tình huống có ảnh hưởng đến dự án.",
+          "Quản lý khủng hoảng (Crisis Management), vì tổ chức chủ yếu phản ứng sau khi sự cố hoặc tình huống nghiêm trọng đã xảy ra.",
+          "Quản lý chất lượng toàn diện (Total Quality Management), vì tổ chức tập trung khắc phục sai sót trong quá trình thực hiện.",
+          "Quản lý danh mục dự án (Project Portfolio Management), vì tổ chức phải điều chỉnh nguồn lực khi các dự án gặp khó khăn."
+        ],
+        correct: 1,
+        explanation: "Quản lý khủng hoảng (Crisis Management) là cách tiếp cận bị động ('chữa cháy'), chỉ hành động phản ứng sau khi sự cố nghiêm trọng đã bùng phát, trái ngược với quản lý rủi ro chủ động."
+      },
+      {
+        id: 57,
+        part: 2,
+        label: "Câu 7 (Phần Rủi ro)",
+        question: "Một doanh nghiệp quyết định triển khai hệ thống điện toán đám mây dù nhận thức được rủi ro về bảo mật và phụ thuộc nhà cung cấp. Doanh nghiệp đã đánh giá rủi ro, chuẩn bị phương án dự phòng và xác định mức tổn thất có thể chấp nhận. Điều này thể hiện vai trò nào của quản lý rủi ro?",
+        options: [
+          "Giúp doanh nghiệp lựa chọn dự án có mức độ không chắc chắn thấp nhất để hạn chế khả năng thất bại.",
+          "Giúp doanh nghiệp đưa ra quyết định chấp nhận rủi ro có cơ sở, thay vì né tránh mọi hoạt động có yếu tố không chắc chắn.",
+          "Giúp doanh nghiệp chuyển phần lớn trách nhiệm đối với các rủi ro công nghệ sang nhà cung cấp dịch vụ.",
+          "Giúp doanh nghiệp giảm nhu cầu lập kế hoạch ứng phó vì các rủi ro đã được đánh giá và chấp nhận."
+        ],
+        correct: 1,
+        explanation: "Quản lý rủi ro giúp tổ chức tự tin theo đuổi các dự án giá trị cao nhờ hiểu rõ rủi ro, có cơ sở tính toán và chuẩn bị sẵn kịch bản ứng phó trong ngưỡng chịu đựng."
+      },
+      {
+        id: 58,
+        part: 2,
+        label: "Câu 8 (Phần Rủi ro)",
+        question: "Nhận định nào sau đây phân biệt chính xác giữa rủi ro (Risk) và vấn đề đã xảy ra (Issue)?",
+        options: [
+          "Risk là sự kiện có khả năng xảy ra trong tương lai nhưng chưa xác định được nguyên nhân; Issue là rủi ro có mức độ tác động cao.",
+          "Risk là sự kiện chưa xảy ra và luôn gây ảnh hưởng tiêu cực; Issue là sự kiện đã xảy ra nhưng có thể tạo ra tác động tích cực hoặc tiêu cực.",
+          "Risk là sự kiện hoặc điều kiện không chắc chắn có thể ảnh hưởng đến mục tiêu dự án; Issue là vấn đề đã thực sự phát sinh và cần được xử lý.",
+          "Risk là vấn đề liên quan đến môi trường bên ngoài dự án; Issue là vấn đề phát sinh từ hoạt động nội bộ của nhóm dự án."
+        ],
+        correct: 2,
+        explanation: "Risk là sự kiện không chắc chắn ở thì tương lai (có xác suất xảy ra < 100%), còn Issue là vấn đề thực tế ở hiện tại (đã xảy ra với xác suất 100%) cần giải quyết ngay."
+      },
+      {
+        id: 59,
+        part: 2,
+        label: "Câu 9 (Phần Rủi ro)",
+        question: "Trong dự án xây dựng hệ thống quản lý học viên, nhóm dự án khảo sát các phòng ban, phỏng vấn nhân viên tư vấn và giáo viên để xác định những sự kiện không chắc chắn có thể ảnh hưởng đến dự án. Hoạt động này thuộc quy trình nào?",
+        options: [
+          "Phân tích rủi ro định tính (Qualitative Risk Analysis), vì nhóm đang thu thập thông tin để đánh giá mức độ nghiêm trọng.",
+          "Nhận diện rủi ro (Risk Identification), vì nhóm đang xác định và ghi nhận các rủi ro có thể ảnh hưởng đến dự án.",
+          "Lập kế hoạch ứng phó rủi ro (Risk Response Planning), vì nhóm đang tìm hiểu các vấn đề cần có phương án xử lý.",
+          "Kiểm soát thay đổi (Change Control), vì nhóm đang thu thập yêu cầu từ các bên liên quan để điều chỉnh hệ thống."
+        ],
+        correct: 1,
+        explanation: "Phỏng vấn và khảo sát các bên liên quan để tìm ra các sự kiện không chắc chắn tiềm ẩn là kỹ thuật điển hình của bước Nhận diện rủi ro (Risk Identification)."
+      },
+      {
+        id: 60,
+        part: 2,
+        label: "Câu 10 (Phần Rủi ro)",
+        question: "Tài liệu nào là đầu ra quan trọng của quy trình lập kế hoạch quản lý rủi ro dự án?",
+        options: [
+          "Kế hoạch quản lý rủi ro (Risk Management Plan), quy định cách thức tổ chức, thực hiện và kiểm soát hoạt động quản lý rủi ro.",
+          "Sổ đăng ký rủi ro (Risk Register), ghi nhận danh sách các rủi ro cụ thể đã được nhận diện và thông tin liên quan.",
+          "Báo cáo hiệu suất dự án (Project Performance Report), tổng hợp tình hình thực hiện dự án so với kế hoạch.",
+          "Nhật ký vấn đề (Issue Log), ghi nhận những vấn đề đã phát sinh và tình trạng xử lý của chúng."
+        ],
+        correct: 0,
+        explanation: "Quy trình Lập kế hoạch quản lý rủi ro tạo ra tài liệu Risk Management Plan, đóng vai trò kim chỉ nam quy định phương pháp, vai trò, ngân sách cho toàn bộ hoạt động QLRR."
+      },
+      {
+        id: 61,
+        part: 2,
+        label: "Câu 11 (Phần Rủi ro)",
+        question: "Nội dung nào sau đây KHÔNG phải là thành phần điển hình của Kế hoạch quản lý rủi ro dự án?",
+        options: [
+          "Phương pháp, công cụ và nguồn dữ liệu được sử dụng trong hoạt động quản lý rủi ro.",
+          "Vai trò, trách nhiệm và quyền hạn của các cá nhân tham gia quản lý rủi ro.",
+          "Ngân sách, thời điểm và tần suất thực hiện các hoạt động quản lý rủi ro.",
+          "Danh sách chi tiết các lỗi lập trình đã phát sinh trong từng phiên bản phần mềm và kết quả kiểm thử tương ứng."
+        ],
+        correct: 3,
+        explanation: "Danh sách lỗi lập trình và kết quả kiểm thử thuộc tài liệu quản lý chất lượng/kiểm thử (Bug Log/Test Report), không thuộc Risk Management Plan."
+      },
+      {
+        id: 62,
+        part: 2,
+        label: "Câu 12 (Phần Rủi ro)",
+        question: "Trong quá trình nhận diện rủi ro dự án CNTT, việc sử dụng các nhóm phân loại rủi ro ở cấp độ tổ chức (Broad Organizational Categories) có tác dụng chủ yếu nào?",
+        options: [
+          "Xác định mức xác suất và mức độ tác động cho từng rủi ro ngay khi bắt đầu nhận diện.",
+          "Cung cấp khung phân loại để nhóm dự án xem xét có hệ thống các nguồn rủi ro, hạn chế bỏ sót những lĩnh vực quan trọng.",
+          "Xác định trực tiếp người chịu trách nhiệm và ngân sách ứng phó cho từng rủi ro đã nhận diện.",
+          "Thay thế các kỹ thuật thu thập thông tin như phỏng vấn, động não và tham khảo ý kiến chuyên gia."
+        ],
+        correct: 1,
+        explanation: "Các nhóm phân loại rủi ro (kỹ thuật, tổ chức, tài chính, bên ngoài...) cung cấp khung cấu trúc giúp nhóm dự án rà soát có hệ thống mọi nguồn rủi ro, tránh bỏ sót."
+      },
+      {
+        id: 63,
+        part: 2,
+        label: "Câu 13 (Phần Rủi ro)",
+        question: "Trong buổi động não (Brainstorming) để nhận diện rủi ro dự án, cách tổ chức nào phù hợp nhất để thu thập được nhiều ý tưởng có giá trị?",
+        options: [
+          "Yêu cầu trưởng dự án lựa chọn trước các chủ đề, sau đó các thành viên chỉ đề xuất rủi ro thuộc những chủ đề đã được duyệt.",
+          "Yêu cầu các thành viên đánh giá tính khả thi của từng ý tưởng ngay khi được nêu ra để loại bỏ các đề xuất ít có khả năng xảy ra.",
+          "Khuyến khích các thành viên tự do đề xuất rủi ro, ghi nhận đầy đủ ý kiến trước khi tiến hành phân loại và đánh giá.",
+          "Giới hạn nội dung thảo luận ở những rủi ro đã từng xuất hiện trong các dự án tương tự nhằm tránh đưa ra những giả định thiếu căn cứ."
+        ],
+        correct: 2,
+        explanation: "Nguyên tắc cốt lõi của Brainstorming là tách biệt giai đoạn phát ý tưởng và đánh giá: không phê phán sớm để khuyến khích mọi thành viên đóng góp tối đa ý tưởng."
+      },
+      {
+        id: 64,
+        part: 2,
+        label: "Câu 14 (Phần Rủi ro)",
+        question: "Kỹ thuật Delphi thường được sử dụng trong nhận diện và đánh giá rủi ro bằng cách nào?",
+        options: [
+          "Tổ chức hội thảo trực tiếp để các chuyên gia tranh luận, phản biện và biểu quyết công khai về mức độ rủi ro.",
+          "Thu thập ý kiến chuyên gia qua nhiều vòng khảo sát độc lập, tổng hợp phản hồi và tiếp tục lấy ý kiến để đạt mức độ đồng thuận phù hợp.",
+          "Phân tích dữ liệu lịch sử của các dự án trước bằng mô hình thống kê để tự động xác định các rủi ro có khả năng lặp lại.",
+          "Phỏng vấn người quản lý dự án và chủ đầu tư, sau đó sử dụng ý kiến của họ làm kết luận cuối cùng về các rủi ro."
+        ],
+        correct: 1,
+        explanation: "Kỹ thuật Delphi thu thập ý kiến chuyên gia ẩn danh qua nhiều vòng khảo sát lặp lại có tổng hợp phản hồi, giúp đạt đồng thuận khách quan và tránh tâm lý đám đông."
+      },
+      {
+        id: 65,
+        part: 2,
+        label: "Câu 15 (Phần Rủi ro)",
+        question: "Một nhóm dự án xây dựng phần mềm quản lý bệnh viện sử dụng SWOT để nhận diện rủi ro. Nội dung nào sau đây được xếp vào nhóm Threats (Thách thức)?",
+        options: [
+          "Đội ngũ phát triển có kinh nghiệm triển khai các hệ thống quản lý bệnh viện.",
+          "Ban lãnh đạo bệnh viện cam kết cung cấp nhân lực và phối hợp trong quá trình triển khai.",
+          "Các quy định mới về bảo vệ dữ liệu y tế có thể làm tăng yêu cầu tuân thủ và chi phí triển khai hệ thống.",
+          "Nhóm dự án có khả năng tùy chỉnh phần mềm linh hoạt theo yêu cầu nghiệp vụ của bệnh viện."
+        ],
+        correct: 2,
+        explanation: "Threats (Thách thức) là các yếu tố bất lợi đến từ môi trường bên ngoài dự án (như luật pháp, quy định mới). Các phương án A, B, D là điểm mạnh nội tại hoặc cơ hội thuận lợi."
+      },
+      {
+        id: 66,
+        part: 2,
+        label: "Câu 16 (Phần Rủi ro)",
+        question: "Trong dự án triển khai phần mềm kế toán, nhóm dự án tham khảo kết quả và kinh nghiệm từ một dự án tương tự đã được thực hiện trước đó để nhận diện những rủi ro có thể lặp lại. Đây là kỹ thuật nào?",
+        options: [
+          "Phân tích tương tự (Analogy), sử dụng thông tin từ các dự án tương tự để hỗ trợ nhận diện hoặc ước lượng rủi ro.",
+          "Mô phỏng Monte Carlo, sử dụng nhiều lần mô phỏng để đánh giá phân bố kết quả có thể xảy ra.",
+          "Phân tích cây quyết định, so sánh các phương án dựa trên các nhánh kết quả và giá trị kỳ vọng.",
+          "Phân tích độ nhạy (Sensitivity Analysis), xác định mức độ ảnh hưởng của sự thay đổi một biến đầu vào đến kết quả dự án."
+        ],
+        correct: 0,
+        explanation: "Analogy (phân tích tương tự) là kỹ thuật dựa vào dữ liệu lịch sử và bài học kinh nghiệm của các dự án tương tự trong quá khứ để nhận diện rủi ro cho dự án hiện tại."
+      },
+      {
+        id: 67,
+        part: 2,
+        label: "Câu 17 (Phần Rủi ro)",
+        question: "Công cụ nào được sử dụng chủ yếu để ghi nhận, theo dõi và cập nhật thông tin về các rủi ro trong suốt vòng đời dự án?",
+        options: [
+          "WBS (Work Breakdown Structure), phân rã phạm vi công việc thành các thành phần có thể quản lý.",
+          "Risk Register (Sổ đăng ký rủi ro), lưu trữ thông tin về các rủi ro và tình trạng quản lý, ứng phó của chúng.",
+          "Gantt Chart, thể hiện các công việc, thời lượng và mối quan hệ tiến độ trong dự án.",
+          "Issue Log (Nhật ký vấn đề), theo dõi các vấn đề đã phát sinh và quá trình xử lý chúng."
+        ],
+        correct: 1,
+        explanation: "Risk Register (Sổ đăng ký rủi ro) là tài liệu trung tâm lưu trữ danh sách rủi ro, mức độ đánh giá, chủ sở hữu và tình trạng xử lý xuyên suốt vòng đời dự án."
+      },
+      {
+        id: 68,
+        part: 2,
+        label: "Câu 18 (Phần Rủi ro)",
+        question: "Nội dung nào sau đây là tập hợp thông tin phù hợp nhất cần được ghi nhận trong Risk Register?",
+        options: [
+          "Mô tả rủi ro, nguyên nhân, xác suất, mức độ tác động, người phụ trách, dấu hiệu cảnh báo và biện pháp ứng phó.",
+          "Mô tả rủi ro, ngân sách tổng thể, tiến độ dự án, danh sách thành viên và kết quả nghiệm thu từng giai đoạn.",
+          "Mô tả rủi ro, các lỗi đã xảy ra, thời điểm khắc phục, người kiểm thử và kết quả kiểm thử sản phẩm.",
+          "Mô tả rủi ro, mục tiêu dự án, cơ cấu tổ chức, hợp đồng nhà thầu và kế hoạch truyền thông với khách hàng."
+        ],
+        correct: 0,
+        explanation: "Một Risk Register chuẩn cần ghi nhận đầy đủ thông tin nhận diện (mô tả, nguyên nhân), phân tích (xác suất, tác động), dấu hiệu cảnh báo (triggers), người phụ trách (Risk Owner) và biện pháp ứng phó."
+      },
+      {
+        id: 69,
+        part: 2,
+        label: "Câu 19 (Phần Rủi ro)",
+        question: "Điểm khác biệt cơ bản giữa phân tích rủi ro định tính và phân tích rủi ro định lượng là gì?",
+        options: [
+          "Phân tích định tính chủ yếu dựa trên dữ liệu lịch sử, còn phân tích định lượng chủ yếu dựa trên đánh giá của chuyên gia.",
+          "Phân tích định tính phân loại và đánh giá tương đối mức độ rủi ro; phân tích định lượng sử dụng số liệu, mô hình toán học hoặc thống kê để lượng hóa các kết quả có thể xảy ra.",
+          "Phân tích định tính chỉ xem xét xác suất xảy ra, còn phân tích định lượng chỉ xem xét mức độ tác động của rủi ro.",
+          "Phân tích định tính được thực hiện trước khi nhận diện rủi ro, còn phân tích định lượng được thực hiện sau khi các biện pháp ứng phó đã hoàn tất."
+        ],
+        correct: 1,
+        explanation: "Phân tích định tính xếp hạng mức độ ưu tiên tương đối (Cao/Trung bình/Thấp), trong khi phân tích định lượng dùng số liệu và mô hình toán học/thống kê (EMV, Monte Carlo) để tính toán tác động bằng con số cụ thể."
+      },
+      {
+        id: 70,
+        part: 2,
+        label: "Câu 20 (Phần Rủi ro)",
+        question: "Một dự án triển khai hệ thống quản lý dữ liệu khách hàng sử dụng thang điểm từ 1 đến 5 để đánh giá xác suất và mức độ tác động. Nhóm dự án nhân hai giá trị này để xác định điểm rủi ro và xếp hạng các rủi ro. Phương pháp này được gọi là gì?",
+        options: [
+          "Phân tích định tính bằng ma trận xác suất – tác động (Probability-Impact Matrix).",
+          "Phân tích định lượng bằng Giá trị tiền tệ kỳ vọng (Expected Monetary Value – EMV).",
+          "Phân tích cây quyết định (Decision Tree Analysis).",
+          "Mô phỏng Monte Carlo (Monte Carlo Simulation)."
+        ],
+        correct: 0,
+        explanation: "Sử dụng thang điểm thứ bậc (1 đến 5) và nhân xác suất với tác động để xếp hạng mức độ ưu tiên rủi ro chính là kỹ thuật Ma trận xác suất – tác động trong phân tích định tính."
+      },
+      {
+        id: 71,
+        part: 2,
+        label: "Câu 21 (Phần Rủi ro)",
+        question: "Một rủi ro có xác suất xảy ra là 4/5 và mức độ tác động là 5/5. Nếu điểm rủi ro được tính bằng công thức P × I, điểm của rủi ro này là bao nhiêu?",
+        options: [
+          "9.",
+          "15.",
+          "20.",
+          "25."
+        ],
+        correct: 2,
+        explanation: "Áp dụng công thức tính điểm rủi ro: P × I = 4 × 5 = 20."
+      },
+      {
+        id: 72,
+        part: 2,
+        label: "Câu 22 (Phần Rủi ro)",
+        question: "Trong ma trận xác suất – tác động, một rủi ro có xác suất xảy ra thấp nhưng mức độ tác động rất nghiêm trọng. Nhóm dự án nên xử lý như thế nào?",
+        options: [
+          "Xếp rủi ro vào nhóm ưu tiên thấp vì xác suất xảy ra là yếu tố quyết định mức độ quan trọng.",
+          "Chỉ đưa rủi ro vào kế hoạch ứng phó khi xuất hiện dấu hiệu cho thấy sự kiện sắp xảy ra.",
+          "Đánh giá thêm mức độ nghiêm trọng, khả năng ứng phó và ngưỡng chấp nhận rủi ro; không loại bỏ rủi ro chỉ vì xác suất thấp.",
+          "Xếp rủi ro vào nhóm ưu tiên cao nhất mà không cần xem xét mức độ tác động cụ thể hoặc khả năng kiểm soát."
+        ],
+        correct: 2,
+        explanation: "Các rủi ro xác suất thấp nhưng tác động cực kỳ nghiêm trọng có thể gây sụp đổ dự án nếu xảy ra, do đó tuyệt đối không được bỏ qua mà cần đánh giá kỹ ngưỡng chịu đựng và phương án dự phòng."
+      },
+      {
+        id: 73,
+        part: 2,
+        label: "Câu 23 (Phần Rủi ro)",
+        question: "Hạn chế quan trọng của phân tích rủi ro định tính là gì?",
+        options: [
+          "Không thể sử dụng ý kiến chuyên gia vì phương pháp này yêu cầu dữ liệu định lượng.",
+          "Kết quả có thể mang tính chủ quan và phụ thuộc vào kinh nghiệm, nhận định cũng như tiêu chí đánh giá của người thực hiện.",
+          "Không thể so sánh mức độ ưu tiên giữa các rủi ro vì phương pháp này không sử dụng thang điểm.",
+          "Không thể áp dụng cho các dự án có nhiều rủi ro hoặc có mức độ phức tạp cao."
+        ],
+        correct: 1,
+        explanation: "Vì dựa chủ yếu vào đánh giá cảm tính và thang đo tương đối của người tham gia nên phân tích định tính dễ bị chi phối bởi tính chủ quan và thiên kiến cá nhân."
+      },
+      {
+        id: 74,
+        part: 2,
+        label: "Câu 24 (Phần Rủi ro)",
+        question: "Một dự án có hai phương án xử lý rủi ro: Phương án A có 60% khả năng không phát sinh tổn thất và 40% khả năng phát sinh tổn thất 100 triệu đồng; Phương án B chắc chắn phát sinh tổn thất 30 triệu đồng. Theo phương pháp Giá trị tiền tệ kỳ vọng (EMV), phương án nào có mức tổn thất kỳ vọng thấp hơn?",
+        options: [
+          "Phương án A, vì phương án này có khả năng không phát sinh tổn thất nên có mức tổn thất kỳ vọng thấp hơn.",
+          "Phương án B, vì tổn thất kỳ vọng của B là 30 triệu đồng, thấp hơn mức 40 triệu đồng của A.",
+          "Hai phương án có mức tổn thất kỳ vọng bằng nhau vì tổng xác suất của mỗi phương án đều bằng 100%.",
+          "Không thể so sánh hai phương án vì một phương án có kết quả chắc chắn, còn phương án kia có nhiều kết quả có thể xảy ra."
+        ],
+        correct: 1,
+        explanation: "Tổn thất kỳ vọng của A = 60% × 0 + 40% × 100 = 40 triệu đồng. Tổn thất kỳ vọng của B = 100% × 30 = 30 triệu đồng. Vậy B có mức tổn thất kỳ vọng thấp hơn (30 triệu < 40 triệu)."
+      },
+      {
+        id: 75,
+        part: 2,
+        label: "Câu 25 (Phần Rủi ro)",
+        question: "Một dự án phần mềm có 30% khả năng phát sinh tổn thất 200 triệu đồng do lỗi tích hợp. Giá trị tổn thất kỳ vọng (EMV) của rủi ro này là bao nhiêu?",
+        options: [
+          "30 triệu đồng, tương ứng với xác suất xảy ra rủi ro.",
+          "60 triệu đồng, bằng xác suất xảy ra nhân với giá trị tổn thất nếu rủi ro xảy ra.",
+          "140 triệu đồng, bằng giá trị tổn thất trừ đi xác suất xảy ra.",
+          "200 triệu đồng, bằng toàn bộ giá trị tổn thất có thể phát sinh."
+        ],
+        correct: 1,
+        explanation: "Giá trị tổn thất kỳ vọng EMV = Xác suất × Giá trị tổn thất = 30% × 200 = 60 triệu đồng."
+      },
+      {
+        id: 76,
+        part: 2,
+        label: "Câu 26 (Phần Rủi ro)",
+        question: "Một doanh nghiệp đang lựa chọn giữa hai dự án. Dự án A có lợi ích kỳ vọng ròng là 120 triệu đồng, dự án B có lợi ích kỳ vọng ròng là 180 triệu đồng. Nếu doanh nghiệp muốn tối đa hóa lợi ích kỳ vọng và các điều kiện khác không ảnh hưởng đến quyết định, dự án nào nên được lựa chọn?",
+        options: [
+          "Dự án A, vì lợi ích kỳ vọng thấp hơn thường đi kèm với mức độ không chắc chắn thấp hơn.",
+          "Dự án B, vì có lợi ích kỳ vọng ròng cao hơn dự án A.",
+          "Hai dự án tương đương, vì cả hai đều có lợi ích kỳ vọng ròng dương.",
+          "Chưa thể lựa chọn vì cần biết xác suất xảy ra của từng kết quả trước khi so sánh lợi ích kỳ vọng."
+        ],
+        correct: 1,
+        explanation: "Theo quy tắc ra quyết định dựa trên EMV, khi muốn tối đa hóa lợi ích kỳ vọng thì chọn phương án có giá trị EMV ròng cao hơn (Dự án B: 180 triệu > Dự án A: 120 triệu)."
+      },
+      {
+        id: 77,
+        part: 2,
+        label: "Câu 27 (Phần Rủi ro)",
+        question: "Trong phân tích cây quyết định, Giá trị tiền tệ kỳ vọng (EMV) của một phương án được tính như thế nào?",
+        options: [
+          "Cộng tất cả các kết quả tiền tệ có thể xảy ra, sau đó chia cho số lượng kết quả.",
+          "Nhân xác suất của từng kết quả với giá trị tiền tệ tương ứng, sau đó cộng các giá trị kỳ vọng.",
+          "Lấy kết quả tiền tệ tốt nhất trừ kết quả tiền tệ xấu nhất để xác định mức chênh lệch.",
+          "Nhân tổng chi phí của phương án với xác suất xảy ra kết quả thuận lợi nhất."
+        ],
+        correct: 1,
+        explanation: "Công thức chuẩn: EMV = ∑(Pi × Vi), tức nhân xác suất của từng trạng thái kết quả với giá trị tiền tệ tương ứng rồi cộng tất cả lại."
+      },
+      {
+        id: 78,
+        part: 2,
+        label: "Câu 28 (Phần Rủi ro)",
+        question: "Một doanh nghiệp sử dụng mô phỏng Monte Carlo để đánh giá thời gian hoàn thành dự án phần mềm. Ưu điểm chính của phương pháp này là gì?",
+        options: [
+          "Xác định một ngày hoàn thành duy nhất dựa trên thời gian trung bình của các công việc mà không cần xét đến biến động.",
+          "Mô phỏng nhiều kịch bản dựa trên các phân phối xác suất của biến đầu vào, từ đó đánh giá phân bố kết quả và khả năng đạt các mốc tiến độ.",
+          "Xác định chính xác thời gian hoàn thành dự án bằng cách loại bỏ ảnh hưởng của các yếu tố không chắc chắn.",
+          "Thay thế việc ước lượng thời lượng công việc và lập tiến độ bằng các kết quả mô phỏng tự động."
+        ],
+        correct: 1,
+        explanation: "Mô phỏng Monte Carlo chạy hàng nghìn kịch bản ngẫu nhiên dựa trên phân phối xác suất của các biến đầu vào, giúp dự báo phân bố xác suất hoàn thành dự án theo từng mốc thời gian."
+      },
+      {
+        id: 79,
+        part: 2,
+        label: "Câu 29 (Phần Rủi ro)",
+        question: "Một doanh nghiệp có xu hướng né tránh rủi ro (Risk-averse) khi lựa chọn dự án. Đặc điểm nào sau đây phù hợp nhất?",
+        options: [
+          "Ưu tiên phương án có lợi ích kỳ vọng cao nhất, kể cả khi mức độ biến động lớn hơn đáng kể.",
+          "Có xu hướng ưu tiên phương án ít biến động và ít nguy cơ tổn thất hơn, ngay cả khi lợi ích kỳ vọng thấp hơn.",
+          "Ưu tiên phương án có khả năng tạo ra lợi nhuận rất cao, dù xác suất đạt được kết quả đó thấp.",
+          "Chỉ lựa chọn dự án đã từng được triển khai thành công và không chấp nhận bất kỳ công nghệ mới nào."
+        ],
+        correct: 1,
+        explanation: "Tổ chức có thái độ né tránh rủi ro (Risk-averse) ưu tiên sự an toàn và ổn định, sẵn sàng chấp nhận mức lợi ích kỳ vọng thấp hơn để giảm thiểu nguy cơ thua lỗ lớn."
+      },
+      {
+        id: 80,
+        part: 2,
+        label: "Câu 30 (Phần Rủi ro)",
+        question: "Một tổ chức có xu hướng tìm kiếm rủi ro (Risk-seeking). Trong điều kiện các yếu tố khác tương đương, tổ chức này thường có xu hướng nào?",
+        options: [
+          "Có xu hướng lựa chọn phương án có khả năng mang lại kết quả vượt trội dù mức độ biến động và rủi ro cao hơn.",
+          "Ưu tiên phương án có kết quả ổn định và ít biến động, ngay cả khi lợi ích kỳ vọng thấp hơn.",
+          "Lựa chọn phương án có mức tổn thất tối đa thấp nhất, không phụ thuộc vào lợi ích tiềm năng.",
+          "Ưu tiên phương án có lợi ích chắc chắn thay vì phương án có nhiều kết quả có thể xảy ra."
+        ],
+        correct: 0,
+        explanation: "Tổ chức tìm kiếm rủi ro (Risk-seeking) sẵn sàng chấp nhận mức độ biến động và nguy cơ thất bại cao để đổi lấy cơ hội đạt được lợi nhuận đột phá."
+      },
+      {
+        id: 81,
+        part: 2,
+        label: "Câu 31 (Phần Rủi ro)",
+        question: "Một công ty dự kiến phát triển phần mềm bằng công nghệ chưa được đội ngũ kỹ thuật kiểm chứng. Sau khi đánh giá, ban quản lý quyết định thay đổi thiết kế và sử dụng công nghệ đã được kiểm chứng, qua đó loại bỏ nguồn rủi ro do công nghệ mới. Đây là chiến lược nào?",
+        options: [
+          "Chấp nhận rủi ro (Risk Acceptance), vì doanh nghiệp tiếp tục thực hiện dự án dù có sự không chắc chắn.",
+          "Né tránh rủi ro (Risk Avoidance), vì doanh nghiệp thay đổi cách tiếp cận để loại bỏ nguồn rủi ro đã xác định.",
+          "Chuyển giao rủi ro (Risk Transference), vì doanh nghiệp sử dụng công nghệ đã được nhà cung cấp khác kiểm chứng.",
+          "Giảm thiểu rủi ro (Risk Mitigation), vì doanh nghiệp tiếp tục sử dụng công nghệ mới nhưng tăng cường kiểm thử."
+        ],
+        correct: 1,
+        explanation: "Né tránh rủi ro (Avoidance) là việc thay đổi kế hoạch, phạm vi hoặc giải pháp thiết kế để triệt tiêu hoàn toàn nguyên nhân gây ra rủi ro."
+      },
+      {
+        id: 82,
+        part: 2,
+        label: "Câu 32 (Phần Rủi ro)",
+        question: "Một doanh nghiệp mua bảo hiểm an ninh mạng để giảm thiểu thiệt hại tài chính nếu xảy ra sự cố rò rỉ dữ liệu. Đây là chiến lược ứng phó nào?",
+        options: [
+          "Né tránh rủi ro (Risk Avoidance), vì doanh nghiệp thay đổi cách thức vận hành để không còn đối mặt với sự cố.",
+          "Chấp nhận rủi ro (Risk Acceptance), vì doanh nghiệp vẫn duy trì hệ thống và chấp nhận khả năng xảy ra sự cố.",
+          "Chuyển giao rủi ro (Risk Transference), vì một phần hậu quả tài chính được chuyển sang doanh nghiệp bảo hiểm theo các điều khoản hợp đồng.",
+          "Giảm thiểu rủi ro (Risk Mitigation), vì hợp đồng bảo hiểm làm giảm xác suất xảy ra sự cố an ninh mạng."
+        ],
+        correct: 2,
+        explanation: "Mua bảo hiểm là ví dụ kinh điển của Chuyển giao rủi ro (Transference) – chuyển gánh nặng tổn thất tài chính sang bên thứ ba thông qua hợp đồng."
+      },
+      {
+        id: 83,
+        part: 2,
+        label: "Câu 33 (Phần Rủi ro)",
+        question: "Một nhóm phát triển phần mềm nhận thấy nguy cơ mất dữ liệu do lỗi máy chủ. Nhóm quyết định thiết lập cơ chế sao lưu dữ liệu hằng ngày, kiểm tra khả năng khôi phục và triển khai máy chủ dự phòng. Đây là chiến lược nào?",
+        options: [
+          "Né tránh rủi ro (Risk Avoidance), vì nhóm dự án thay đổi môi trường lưu trữ để loại bỏ hoàn toàn nguy cơ mất dữ liệu.",
+          "Giảm thiểu rủi ro (Risk Mitigation), vì các biện pháp được thiết lập nhằm giảm xác suất xảy ra hoặc mức độ tác động của sự cố mất dữ liệu.",
+          "Chuyển giao rủi ro (Risk Transference), vì nhóm dự án phân tán dữ liệu sang nhiều máy chủ khác nhau.",
+          "Chấp nhận rủi ro (Risk Acceptance), vì nhóm dự án vẫn duy trì hoạt động trên hệ thống có nguy cơ xảy ra lỗi máy chủ."
+        ],
+        correct: 1,
+        explanation: "Sao lưu dữ liệu định kỳ và bố trí máy chủ dự phòng giúp giảm thiểu tối đa thiệt hại và thời gian gián đoạn khi lỗi xảy ra, thuộc chiến lược Giảm thiểu rủi ro (Mitigation)."
+      },
+      {
+        id: 84,
+        part: 2,
+        label: "Câu 34 (Phần Rủi ro)",
+        question: "Một dự án có rủi ro nhỏ, xác suất xảy ra thấp và chi phí phòng ngừa cao hơn nhiều so với tổn thất có thể phát sinh. Trưởng dự án quyết định theo dõi rủi ro và không triển khai biện pháp phòng ngừa bổ sung. Đây là chiến lược nào?",
+        options: [
+          "Chấp nhận rủi ro (Risk Acceptance), vì dự án chấp nhận mức độ rủi ro hiện tại thay vì đầu tư thêm nguồn lực để xử lý.",
+          "Né tránh rủi ro (Risk Avoidance), vì dự án điều chỉnh kế hoạch để loại bỏ hoạt động có khả năng gây ra rủi ro.",
+          "Chuyển giao rủi ro (Risk Transference), vì dự án chuyển trách nhiệm tài chính đối với rủi ro sang một bên thứ ba.",
+          "Giảm thiểu rủi ro (Risk Mitigation), vì dự án tiếp tục theo dõi và đánh giá mức độ rủi ro trong quá trình thực hiện."
+        ],
+        correct: 0,
+        explanation: "Khi chi phí phòng ngừa cao hơn thiệt hại tiềm tàng, Chấp nhận rủi ro (thụ động theo dõi) là lựa chọn hợp lý nhất."
+      },
+      {
+        id: 85,
+        part: 2,
+        label: "Câu 35 (Phần Rủi ro)",
+        question: "Trong dự án xây dựng hệ thống thông tin, nhóm dự án xác định nhà cung cấp có thể không bàn giao phần mềm đúng hạn. Nhóm đã lập phương án thuê một nhà cung cấp khác nếu biện pháp ứng phó ban đầu không thể thực hiện hoặc không đạt hiệu quả. Phương án thuê nhà cung cấp khác trong trường hợp này gần nhất với khái niệm nào?",
+        options: [
+          "Contingency Plan (Kế hoạch dự phòng), là phương án được kích hoạt khi rủi ro đã xác định xảy ra.",
+          "Fallback Plan (Kế hoạch thay thế), là phương án dự phòng tiếp theo khi phương án ứng phó ban đầu không thể thực hiện hoặc không đạt hiệu quả.",
+          "Workaround (Giải pháp tình thế), là biện pháp xử lý một vấn đề không được dự kiến hoặc chưa có phương án ứng phó phù hợp.",
+          "Risk Mitigation Plan (Kế hoạch giảm thiểu rủi ro), là kế hoạch tập trung làm giảm xác suất hoặc mức độ tác động của rủi ro."
+        ],
+        correct: 1,
+        explanation: "Fallback Plan là kế hoạch dự phòng tuyến hai ('phương án B'), được sử dụng khi kế hoạch ứng phó ban đầu không thực hiện được hoặc không phát huy hiệu quả."
+      },
+      {
+        id: 86,
+        part: 2,
+        label: "Câu 36 (Phần Rủi ro)",
+        question: "Điểm khác biệt chính giữa Contingency Plan và Fallback Plan là gì?",
+        options: [
+          "Contingency Plan được lập sau khi rủi ro xảy ra, còn Fallback Plan được lập trước khi bắt đầu dự án.",
+          "Contingency Plan là phương án ứng phó được chuẩn bị cho một rủi ro đã xác định; Fallback Plan là phương án thay thế được sử dụng khi phương án ứng phó ban đầu không thể thực hiện hoặc không đạt hiệu quả.",
+          "Contingency Plan tập trung vào rủi ro kỹ thuật, còn Fallback Plan chỉ áp dụng cho rủi ro về tiến độ và chi phí.",
+          "Contingency Plan do trưởng dự án thực hiện, còn Fallback Plan chỉ được sử dụng khi nhà tài trợ dự án yêu cầu."
+        ],
+        correct: 1,
+        explanation: "Contingency Plan là phương án ứng phó chuẩn bị sẵn khi một rủi ro xác định xảy ra; Fallback Plan là phương án dự phòng thay thế tiếp theo nếu Contingency Plan thất bại."
+      },
+      {
+        id: 87,
+        part: 2,
+        label: "Câu 37 (Phần Rủi ro)",
+        question: "Một dự án phát triển phần mềm có nguy cơ nhân sự chủ chốt nghỉ việc. Biện pháp nào sau đây thể hiện cách tiếp cận giảm thiểu rủi ro hiệu quả nhất?",
+        options: [
+          "Theo dõi tình hình nhân sự và chỉ xây dựng phương án thay thế khi nhân sự chủ chốt chính thức thông báo nghỉ việc.",
+          "Yêu cầu nhân sự chủ chốt ký cam kết làm việc đến khi dự án kết thúc để hạn chế khả năng nghỉ việc.",
+          "Tổ chức chia sẻ kiến thức, chuẩn hóa tài liệu, đào tạo nhân sự thay thế và xây dựng kế hoạch bàn giao công việc.",
+          "Thuê ngoài toàn bộ công việc của nhân sự chủ chốt để chuyển trách nhiệm về nguồn nhân lực sang nhà cung cấp."
+        ],
+        correct: 2,
+        explanation: "Giảm thiểu rủi ro nhân sự chủ chốt nghỉ việc hiệu quả nhất là xóa bỏ sự phụ thuộc độc quyền vào một cá nhân bằng cách tài liệu hóa, chia sẻ tri thức và đào tạo người dự phòng."
+      },
+      {
+        id: 88,
+        part: 2,
+        label: "Câu 38 (Phần Rủi ro)",
+        question: "Trong quá trình triển khai hệ thống quản lý bệnh viện, nhóm dự án phát hiện nguy cơ dữ liệu bệnh nhân có thể bị truy cập trái phép. Biện pháp nào sau đây phù hợp nhất để giảm thiểu rủi ro?",
+        options: [
+          "Tăng cường kiểm tra tài khoản sau khi phát hiện có truy cập bất thường và xử lý các trường hợp vi phạm.",
+          "Áp dụng phân quyền truy cập theo vai trò, mã hóa dữ liệu, ghi nhật ký truy cập và kiểm thử bảo mật định kỳ.",
+          "Yêu cầu nhân viên ký cam kết bảo mật thông tin và chỉ kiểm tra hệ thống khi có phản ánh từ người sử dụng.",
+          "Hạn chế quyền truy cập của toàn bộ nhân viên, chỉ cho phép quản trị viên thực hiện các thao tác trên hệ thống."
+        ],
+        correct: 1,
+        explanation: "Kết hợp kiểm soát truy cập theo vai trò (RBAC), mã hóa dữ liệu, giám sát log và kiểm thử bảo mật định kỳ là giải pháp kỹ thuật chủ động toàn diện nhất để bảo vệ dữ liệu y tế."
+      },
+      {
+        id: 89,
+        part: 2,
+        label: "Câu 39 (Phần Rủi ro)",
+        question: "Một rủi ro đã được ghi nhận trong Risk Register. Sau khi triển khai biện pháp giảm thiểu, nhóm dự án đánh giá và xác định mức độ rủi ro vẫn còn tồn tại. Mức độ rủi ro này được gọi là gì?",
+        options: [
+          "Rủi ro ban đầu (Initial Risk), là mức độ rủi ro trước khi áp dụng biện pháp ứng phó.",
+          "Rủi ro tồn dư (Residual Risk), là mức độ rủi ro còn lại sau khi đã thực hiện biện pháp ứng phó.",
+          "Rủi ro thứ cấp (Secondary Risk), là rủi ro mới phát sinh do việc triển khai biện pháp ứng phó.",
+          "Rủi ro tổng thể (Overall Project Risk), là mức độ ảnh hưởng của toàn bộ các rủi ro đến dự án."
+        ],
+        correct: 1,
+        explanation: "Rủi ro tồn dư (Residual Risk) là phần rủi ro vẫn còn sót lại sau khi nhóm dự án đã triển khai các biện pháp kiểm soát và giảm thiểu."
+      },
+      {
+        id: 90,
+        part: 2,
+        label: "Câu 40 (Phần Rủi ro)",
+        question: "Trong quá trình theo dõi dự án, nhóm dự án phát hiện một dấu hiệu cảnh báo cho thấy rủi ro có khả năng sắp xảy ra. Dấu hiệu này được gọi là gì?",
+        options: [
+          "Risk Trigger (Dấu hiệu kích hoạt rủi ro), là tín hiệu cho thấy một rủi ro có thể sắp xảy ra hoặc đã bắt đầu xảy ra.",
+          "Risk Owner (Người chịu trách nhiệm về rủi ro), là cá nhân được giao nhiệm vụ theo dõi và quản lý một rủi ro cụ thể.",
+          "Risk Register (Sổ đăng ký rủi ro), là tài liệu ghi nhận và cập nhật thông tin về các rủi ro của dự án.",
+          "Risk Acceptance (Chấp nhận rủi ro), là chiến lược không thực hiện biện pháp chủ động để thay đổi xác suất hoặc tác động của rủi ro."
+        ],
+        correct: 0,
+        explanation: "Risk Trigger (dấu hiệu kích hoạt/cảnh báo sớm) là các chỉ báo cho thấy một rủi ro sắp xảy ra, giúp nhóm dự án kích hoạt kế hoạch ứng phó đúng lúc."
+      },
+      {
+        id: 91,
+        part: 2,
+        label: "Câu 41 (Phần Rủi ro)",
+        question: "Một bệnh viện triển khai hệ thống bệnh án điện tử. Sau khi phần mềm được bàn giao, nhiều bác sĩ vẫn sử dụng hồ sơ giấy do chưa quen với quy trình mới. Hệ thống được sử dụng rất hạn chế. Rủi ro nào cần được xem xét là nguyên nhân chính?",
+        options: [
+          "Rủi ro về mức độ chấp nhận công nghệ của người dùng và quản lý thay đổi tổ chức.",
+          "Rủi ro về khả năng tương thích giữa phần mềm và thiết bị phần cứng tại bệnh viện.",
+          "Rủi ro về tính toàn vẹn của dữ liệu trong quá trình chuyển đổi từ hồ sơ giấy sang hồ sơ điện tử.",
+          "Rủi ro về hiệu năng hệ thống khi nhiều bác sĩ truy cập và cập nhật hồ sơ cùng lúc."
+        ],
+        correct: 0,
+        explanation: "Phần mềm đã hoạt động nhưng người dùng ngại thay đổi thói quen cũ xuất phát từ rủi ro về mức độ chấp nhận của người dùng (User Adoption) và thiếu quản lý thay đổi tổ chức (Change Management)."
+      },
+      {
+        id: 92,
+        part: 2,
+        label: "Câu 42 (Phần Rủi ro)",
+        question: "Một dự án xây dựng cơ sở dữ liệu đất đai bị chậm tiến độ do dữ liệu bản đồ cũ không đồng nhất, có nhiều trường hợp chồng lấn và thiếu thông tin chủ sử dụng đất. Biện pháp nào nên được ưu tiên thực hiện ngay từ giai đoạn chuẩn bị chuyển đổi dữ liệu?",
+        options: [
+          "Bổ sung nhân sự lập trình để điều chỉnh cấu trúc cơ sở dữ liệu và xử lý các sai lệch trong quá trình nhập liệu.",
+          "Kiểm kê, chuẩn hóa, kiểm tra và đối soát dữ liệu đầu vào trước khi chuyển đổi vào hệ thống mới.",
+          "Ưu tiên hoàn thành các chức năng phần mềm, sau đó xử lý những sai lệch dữ liệu trong giai đoạn vận hành thử.",
+          "Tăng tần suất sao lưu dữ liệu trong quá trình chuyển đổi để hạn chế hậu quả nếu dữ liệu đầu vào không chính xác."
+        ],
+        correct: 1,
+        explanation: "Trong các dự án chuyển đổi dữ liệu (Data Migration), việc làm sạch, chuẩn hóa và đối soát dữ liệu cũ trước khi nạp vào hệ thống mới là yếu tố tiên quyết để tránh chậm tiến độ và sai lệch dữ liệu."
+      },
+      {
+        id: 93,
+        part: 2,
+        label: "Câu 43 (Phần Rủi ro)",
+        question: "Một doanh nghiệp thuê ngoài toàn bộ hoạt động phát triển hệ thống ERP. Trong quá trình thực hiện, nhà thầu thường xuyên chậm tiến độ và sản phẩm bàn giao không đáp ứng các yêu cầu đã thống nhất. Biện pháp quản lý rủi ro nào cần được ưu tiên?",
+        options: [
+          "Tạm dừng thanh toán và chấm dứt hợp đồng ngay để hạn chế chi phí phát sinh, sau đó lựa chọn nhà thầu khác.",
+          "Rà soát hợp đồng và yêu cầu đã thống nhất, thiết lập mốc bàn giao, tiêu chí nghiệm thu, cơ chế giám sát và quy trình xử lý vi phạm.",
+          "Điều chỉnh phạm vi và thời hạn bàn giao theo đề xuất của nhà thầu để duy trì quan hệ hợp tác và hạn chế gián đoạn dự án.",
+          "Tăng cường kiểm thử sản phẩm cuối cùng và chỉ đánh giá năng lực nhà thầu khi hệ thống được bàn giao đầy đủ."
+        ],
+        correct: 1,
+        explanation: "Khi thuê ngoài gặp vấn đề tiến độ và chất lượng, cần bám sát hợp đồng pháp lý, chia nhỏ các mốc kiểm soát (milestones), siết chặt tiêu chí nghiệm thu và cơ chế chế tài vi phạm."
+      },
+      {
+        id: 94,
+        part: 2,
+        label: "Câu 44 (Phần Rủi ro)",
+        question: "Một doanh nghiệp triển khai hệ thống quản lý khách hàng CRM. Trong quá trình phát triển, phòng Marketing liên tục yêu cầu bổ sung chức năng mới nhưng không có quy trình phê duyệt và đánh giá tác động của các thay đổi. Dự án bắt đầu vượt ngân sách và chậm tiến độ. Nguyên nhân rủi ro chính là gì?",
+        options: [
+          "Scope Creep (Mở rộng phạm vi dự án ngoài kế hoạch), do các yêu cầu mới liên tục được bổ sung mà không được kiểm soát phù hợp.",
+          "Gold Plating (Bổ sung tính năng vượt yêu cầu), do nhóm phát triển tự ý bổ sung chức năng mà không có yêu cầu từ khách hàng.",
+          "Risk Transference (Chuyển giao rủi ro), do doanh nghiệp không phân định rõ trách nhiệm giữa nhóm dự án và phòng Marketing.",
+          "Data Migration (Chuyển đổi dữ liệu), do việc bổ sung chức năng mới làm thay đổi cấu trúc dữ liệu của hệ thống."
+        ],
+        correct: 0,
+        explanation: "Scope Creep là hiện tượng phạm vi dự án bị mở rộng dần ngoài kế hoạch do các bên liên quan liên tục thêm yêu cầu mới mà không qua quy trình kiểm soát thay đổi, gây đội chi phí và trễ tiến độ."
+      },
+      {
+        id: 95,
+        part: 2,
+        label: "Câu 45 (Phần Rủi ro)",
+        question: "Một doanh nghiệp triển khai hệ thống quản lý học viên trực tuyến. Khi kiểm thử tải, hệ thống thường xuyên bị treo khi có 3.000 người dùng truy cập đồng thời. Rủi ro nào cần được ưu tiên xử lý?",
+        options: [
+          "Rủi ro về hiệu năng và khả năng mở rộng hệ thống, do hệ thống không đáp ứng được tải truy cập thực tế dự kiến.",
+          "Rủi ro về tính sẵn sàng của nhân sự vận hành, do đội ngũ kỹ thuật có thể không đủ khả năng hỗ trợ nhiều người dùng cùng lúc.",
+          "Rủi ro về khả năng chấp nhận của người dùng, do trải nghiệm truy cập không ổn định có thể làm giảm mức độ hài lòng.",
+          "Rủi ro về chất lượng dữ liệu, do số lượng người dùng lớn có thể làm phát sinh dữ liệu trùng lặp trong hệ thống."
+        ],
+        correct: 0,
+        explanation: "Hệ thống bị treo khi có 3.000 người truy cập đồng thời phản ánh trực tiếp rủi ro về hiệu năng (Performance) và khả năng chịu tải/mở rộng (Scalability) của kiến trúc hệ thống."
+      },
+      {
+        id: 96,
+        part: 2,
+        label: "Câu 46 (Phần Rủi ro)",
+        question: "Một dự án triển khai phần mềm quản lý tại nhiều chi nhánh. Các chi nhánh sử dụng quy trình nghiệp vụ khác nhau, nhưng nhóm dự án không khảo sát đầy đủ trước khi thiết kế hệ thống. Khi triển khai, nhiều chức năng không phù hợp với thực tế. Biện pháp nào có thể hạn chế rủi ro này tốt nhất?",
+        options: [
+          "Thiết kế thêm các chức năng tùy chỉnh sau khi bàn giao để đáp ứng những khác biệt nghiệp vụ được phát hiện tại từng chi nhánh.",
+          "Khảo sát nghiệp vụ tại các chi nhánh, xác định điểm khác biệt, thống nhất yêu cầu và xác nhận quy trình trước khi thiết kế hệ thống.",
+          "Xây dựng một quy trình nghiệp vụ chung và yêu cầu tất cả chi nhánh áp dụng để bảo đảm hệ thống được triển khai đồng nhất.",
+          "Ưu tiên thiết kế theo quy trình của chi nhánh có số lượng người dùng lớn nhất, sau đó điều chỉnh cho các chi nhánh còn lại."
+        ],
+        correct: 1,
+        explanation: "Phải khảo sát đầy đủ thực tế tại các đơn vị thụ hưởng, làm rõ điểm khác biệt và thống nhất phê duyệt yêu cầu nghiệp vụ trước khi bước vào giai đoạn thiết kế phần mềm."
+      },
+      {
+        id: 97,
+        part: 2,
+        label: "Câu 47 (Phần Rủi ro)",
+        question: "Một dự án triển khai hệ thống thông tin công tại địa phương phải điều chỉnh thiết kế và dự toán nhiều lần do quy định pháp luật thay đổi. Biện pháp nào phù hợp nhất để quản lý rủi ro này?",
+        options: [
+          "Tiếp tục thực hiện theo các quy định tại thời điểm phê duyệt dự án để hạn chế ảnh hưởng đến tiến độ và ngân sách.",
+          "Theo dõi thay đổi pháp lý, đánh giá tác động đến dự án và thiết lập quy trình kiểm soát thay đổi đối với phạm vi, thiết kế và ngân sách.",
+          "Dành một khoản ngân sách dự phòng để xử lý các thay đổi pháp lý mà không cần đánh giá riêng từng yêu cầu điều chỉnh.",
+          "Chuyển trách nhiệm cập nhật và giải thích các quy định pháp luật cho nhà thầu phát triển hệ thống để nhóm dự án tập trung vào tiến độ."
+        ],
+        correct: 1,
+        explanation: "Rủi ro pháp lý là yếu tố bắt buộc phải tuân thủ; nhóm dự án cần chủ động cập nhật văn bản pháp quy, đánh giá tác động và đưa qua quy trình kiểm soát thay đổi để điều chỉnh thiết kế và dự toán hợp lệ."
+      },
+      {
+        id: 98,
+        part: 2,
+        label: "Câu 48 (Phần Rủi ro)",
+        question: "Một dự án triển khai hệ thống thanh toán trực tuyến. Trong quá trình vận hành thử, nhóm dự án phát hiện giao dịch có thể bị ghi nhận hai lần khi kết nối mạng không ổn định. Cách xử lý nào phù hợp nhất?",
+        options: [
+          "Ghi nhận lỗi vào danh sách vấn đề và tiếp tục vận hành thử để thu thập thêm dữ liệu về tần suất xảy ra trước khi quyết định xử lý.",
+          "Ghi nhận vấn đề, đánh giá tác động tài chính và an toàn dữ liệu, xác định nguyên nhân, khắc phục và kiểm thử lại trước khi triển khai chính thức.",
+          "Tạm thời yêu cầu người dùng kiểm tra lịch sử giao dịch và liên hệ bộ phận hỗ trợ khi phát hiện giao dịch bị ghi nhận trùng lặp.",
+          "Tăng cường giám sát máy chủ và đường truyền mạng trong giai đoạn vận hành chính thức để phát hiện các giao dịch bất thường."
+        ],
+        correct: 1,
+        explanation: "Lỗi trùng lặp giao dịch tài chính gây hậu quả nghiêm trọng; bắt buộc phải ghi nhận, phân tích nguyên nhân, khắc phục triệt để và kiểm thử xác nhận an toàn trước khi đưa vào vận hành chính thức."
+      },
+      {
+        id: 99,
+        part: 2,
+        label: "Câu 49 (Phần Rủi ro)",
+        question: "Một dự án triển khai hệ thống CNTT có các rủi ro sau: R1: Nhân sự chủ chốt nghỉ việc (xác suất trung bình, tác động cao); R2: Giao diện có một số lỗi nhỏ (xác suất cao, tác động thấp); R3: Dữ liệu khách hàng bị rò rỉ (xác suất thấp, tác động rất cao). Nếu chỉ sử dụng điểm P × I để xếp hạng rủi ro, nhóm dự án cần lưu ý điều gì?",
+        options: [
+          "Chỉ tập trung xử lý rủi ro có điểm P × I cao nhất vì đây là cách phân bổ nguồn lực khách quan nhất.",
+          "Rủi ro R3 vẫn cần được xem xét riêng vì hậu quả rất nghiêm trọng, dù xác suất thấp; điểm P × I không phản ánh đầy đủ mọi yếu tố cần cân nhắc.",
+          "Ưu tiên R2 vì xác suất xảy ra cao cho thấy nhóm dự án có khả năng phải xử lý rủi ro này thường xuyên hơn.",
+          "Chỉ cần xếp hạng theo P × I vì chỉ số này đã kết hợp xác suất và tác động, không cần xem xét thêm các tiêu chí khác."
+        ],
+        correct: 1,
+        explanation: "Điểm số P × I có hạn chế là có thể đánh đồng rủi ro 'xác suất thấp – tác động thảm khốc' với rủi ro 'xác suất cao – tác động nhẹ'. Do đó các rủi ro có mức độ tác động nghiêm trọng như R3 luôn cần được xem xét và giám sát riêng."
+      },
+      {
+        id: 100,
+        part: 2,
+        label: "Câu 50 (Phần Rủi ro)",
+        question: "Một trường đại học triển khai dự án xây dựng hệ thống quản lý đào tạo trực tuyến với thời gian 8 tháng. Sau 4 tháng, dự án phát sinh các vấn đề: yêu cầu liên tục thay đổi, nhà thầu chậm bàn giao, dữ liệu sinh viên chưa được chuẩn hóa và đội ngũ vận hành chưa được đào tạo. Với vai trò quản lý dự án, hành động nào sau đây phù hợp nhất?",
+        options: [
+          "Tập trung xử lý các vấn đề đã xảy ra, yêu cầu nhà thầu khắc phục tiến độ và chuẩn hóa dữ liệu trước khi tiếp tục triển khai, sau đó mới xem xét các rủi ro khác.",
+          "Tổ chức đánh giá lại toàn bộ rủi ro, xác định những rủi ro có xác suất và tác động cao nhất, sau đó để các thành viên dự án tự lựa chọn biện pháp ứng phó phù hợp với nhiệm vụ của mình.",
+          "Cập nhật Risk Register, đánh giá lại xác suất và tác động, xác định thứ tự ưu tiên, phân công Risk Owner và xây dựng biện pháp ứng phó cụ thể cho từng rủi ro.",
+          "Điều chỉnh tiến độ và phạm vi dự án theo tình hình thực tế, sau đó tiếp tục triển khai theo kế hoạch mới mà không cần cập nhật các nội dung quản lý rủi ro đã thiết lập."
+        ],
+        correct: 2,
+        explanation: "Quản lý rủi ro là quy trình liên tục xuyên suốt dự án; khi bối cảnh thay đổi và phát sinh nhiều nguy cơ mới, PM cần cập nhật Risk Register, tái đánh giá xác suất/tác động, xếp hạng ưu tiên, giao rõ người phụ trách (Risk Owner) và lập kế hoạch ứng phó cụ thể."
+      }
+    ];
+
+    // =========================================================================
+    // 2. QUẢN LÝ TRẠNG THÁI & LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY = 'qlda_100_quiz_progress_v1';
+
+    let progress = {
+      correctIds: [],      // Danh sách ID đã làm đúng
+      everWrongIds: [],    // Danh sách ID từng làm sai
+      starredIds: [],      // Danh sách ID được đánh dấu sao
+      lastQuestionId: 1    // Câu hỏi đang học gần nhất
+    };
+
+    // Trạng thái phiên học hiện tại
+    let state = {
+      mode: 'practice',         // 'practice' | 'exam' | 'cram'
+      topicFilter: 'all',       // 'all' | 'part1' | 'part2' | 'review'
+      searchQuery: '',
+      filteredQuestions: [...QUESTIONS_DATA],
+      currentIndex: 0,
+      shuffleQuestions: false,
+      shuffleOptions: false,
+      shuffledOptionMaps: {},   // Lưu mapping xáo trộn đáp án theo questionId
+      sessionSelections: {},    // Lưu lựa chọn tạm thời trong phiên luyện tập: { [id]: { selectedOriginalIdx, solved, revealed } }
+      cramRevealAnswers: true,
+      // Trạng thái thi thử
+      exam: {
+        active: false,
+        questions: [],
+        answers: {},            // { [examIdx]: selectedOptionIdx }
+        timeLeft: 0,
+        timerInterval: null
+      }
+    };
+
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          progress.correctIds = Array.isArray(parsed.correctIds) ? parsed.correctIds : [];
+          progress.everWrongIds = Array.isArray(parsed.everWrongIds) ? parsed.everWrongIds : [];
+          progress.starredIds = Array.isArray(parsed.starredIds) ? parsed.starredIds : [];
+          progress.lastQuestionId = parsed.lastQuestionId || 1;
+        }
+      } catch (e) {
+        console.warn('Không thể đọc localStorage:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+      } catch (e) {
+        console.warn('Không thể lưu localStorage:', e);
+      }
+      updateStatsUI();
+      renderQuestionGrids();
+    }
+
+    // Âm thanh phản hồi nhẹ bằng Web Audio API (không cần file ngoài)
+    function playFeedbackTone(isCorrect) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (isCorrect) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+          osc.frequency.setValueAtTime(659.25, ctx.currentTime + 0.08); // E5
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, ctx.currentTime);
+          osc.frequency.setValueAtTime(185, ctx.currentTime + 0.1);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 3. LỌC, TÌM KIẾM & XÁO TRỘN DỮ LIỆU
+    // =========================================================================
+    function removeVietnameseTones(str) {
+      return str
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+
+    function applyFilters(keepCurrentId = null) {
+      const qNorm = removeVietnameseTones(state.searchQuery.trim());
+
+      let list = QUESTIONS_DATA.filter(item => {
+        // Lọc theo chủ đề
+        if (state.topicFilter === 'part1' && item.part !== 1) return false;
+        if (state.topicFilter === 'part2' && item.part !== 2) return false;
+        if (state.topicFilter === 'review') {
+          const isReview = progress.everWrongIds.includes(item.id) || progress.starredIds.includes(item.id);
+          if (!isReview) return false;
+        }
+
+        // Lọc theo từ khóa tìm kiếm
+        if (qNorm) {
+          const haystack = removeVietnameseTones(
+            `${item.id} ${item.label} ${item.question} ${item.options.join(' ')} ${item.explanation}`
+          );
+          if (!haystack.includes(qNorm)) return false;
+        }
+        return true;
+      });
+
+      if (state.shuffleQuestions) {
+        list = shuffleArray([...list]);
+      }
+
+      state.filteredQuestions = list;
+
+      if (keepCurrentId !== null) {
+        const foundIdx = list.findIndex(q => q.id === keepCurrentId);
+        state.currentIndex = foundIdx >= 0 ? foundIdx : 0;
+      } else {
+        state.currentIndex = 0;
+      }
+
+      renderCurrentMode();
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getOptionOrderForQuestion(questionId) {
+      if (!state.shuffleOptions) return [0, 1, 2, 3];
+      if (!state.shuffledOptionMaps[questionId]) {
+        state.shuffledOptionMaps[questionId] = shuffleArray([0, 1, 2, 3]);
+      }
+      return state.shuffledOptionMaps[questionId];
+    }
+
+    // =========================================================================
+    // 4. CẬP NHẬT GIAO DIỆN THỐNG KÊ & BẢNG 100 CÂU
+    // =========================================================================
+    function updateStatsUI() {
+      const correctCount = progress.correctIds.length;
+      const reviewSet = new Set([...progress.everWrongIds, ...progress.starredIds]);
+      const wrongCount = progress.everWrongIds.length;
+      const percent = Math.round((correctCount / QUESTIONS_DATA.length) * 100);
+
+      document.getElementById('statCorrect').textContent = correctCount;
+      document.getElementById('statWrong').textContent = wrongCount;
+      document.getElementById('statPercent').textContent = `${percent}%`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+      document.getElementById('reviewCountBadge').textContent = reviewSet.size;
+    }
+
+    function renderQuestionGrids() {
+      const activeQ = state.filteredQuestions[state.currentIndex];
+      const activeId = activeQ ? activeQ.id : null;
+
+      const buildGridHTML = (isMobile) => {
+        return QUESTIONS_DATA.map(q => {
+          const isCorrect = progress.correctIds.includes(q.id);
+          const isWrong = progress.everWrongIds.includes(q.id);
+          const isStarred = progress.starredIds.includes(q.id);
+          const isCurrent = state.mode === 'practice' && q.id === activeId;
+
+          let classes = 'h-8 rounded-lg text-xs font-semibold transition flex items-center justify-center relative ';
+          if (isCorrect) {
+            classes += 'bg-emerald-500 text-white hover:bg-emerald-600 ';
+          } else if (isWrong) {
+            classes += 'bg-rose-500 text-white hover:bg-rose-600 ';
+          } else {
+            classes += 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 ';
+          }
+
+          if (isStarred) {
+            classes += 'ring-2 ring-amber-400 ';
+          }
+          if (isCurrent) {
+            classes += 'outline-2 outline-offset-1 outline-indigo-600 scale-105 z-10 ';
+          }
+
+          return `<button onclick="jumpToQuestionById(${q.id}, ${isMobile})" class="${classes}" title="Câu ${q.id}: ${q.label}">
+            ${q.id}
+            ${isStarred ? '<span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-amber-400"></span>' : ''}
+          </button>`;
+        }).join('');
+      };
+
+      document.getElementById('desktopQuestionGrid').innerHTML = buildGridHTML(false);
+      document.getElementById('mobileQuestionGrid').innerHTML = buildGridHTML(true);
+    }
+
+    // =========================================================================
+    // 5. CHẾ ĐỘ 1: LUYỆN TẬP TỪNG CÂU
+    // =========================================================================
+    function renderPracticeView() {
+      const card = document.getElementById('practiceCard');
+      const counter = document.getElementById('practiceCounter');
+      const btnPrev = document.getElementById('btnPrevQ');
+      const btnNext = document.getElementById('btnNextQ');
+
+      if (state.filteredQuestions.length === 0) {
+        counter.textContent = '0 / 0 câu';
+        btnPrev.disabled = true;
+        btnNext.disabled = true;
+        card.innerHTML = `
+          <div class="text-center py-12 space-y-3">
+            <div class="text-4xl">🔍</div>
+            <h3 class="text-base font-bold text-slate-800">Không tìm thấy câu hỏi phù hợp</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Thử xóa từ khóa tìm kiếm hoặc chuyển sang bộ lọc "Tất cả (100)".</p>
+            <button onclick="resetFilters()" class="mt-2 px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700 transition">
+              Hiển thị tất cả 100 câu
+            </button>
+          </div>
+        `;
+        renderQuestionGrids();
+        return;
+      }
+
+      const q = state.filteredQuestions[state.currentIndex];
+      progress.lastQuestionId = q.id;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(progress)); } catch (e) {}
+
+      counter.textContent = `Câu ${state.currentIndex + 1} / ${state.filteredQuestions.length}`;
+      btnPrev.disabled = state.currentIndex === 0;
+      btnNext.disabled = state.currentIndex === state.filteredQuestions.length - 1;
+
+      const isStarred = progress.starredIds.includes(q.id);
+      const isEverCorrect = progress.correctIds.includes(q.id);
+      const session = state.sessionSelections[q.id] || { selectedOriginalIdx: null, solved: false, revealed: false };
+      const optionOrder = getOptionOrderForQuestion(q.id);
+
+      const partBadge = q.part === 1
+        ? `<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200/70">Phần 1: Tổng quan & QLDA</span>`
+        : `<span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-semibold border border-purple-200/70">Phần 2: Quản lý rủi ro</span>`;
+
+      const statusBadge = isEverCorrect
+        ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">✓ Đã thuộc</span>`
+        : '';
+
+      // Render 4 đáp án
+      const optionsHTML = optionOrder.map((origIdx, displayIdx) => {
+        const letter = LETTERS[displayIdx];
+        const optionText = q.options[origIdx];
+        const isThisCorrect = origIdx === q.correct;
+        const isThisSelected = session.selectedOriginalIdx === origIdx;
+
+        let btnClass = 'w-full text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 group ';
+        let badgeClass = 'w-8 h-8 rounded-xl flex items-center justify-center text-sm font-bold shrink-0 transition ';
+        let rightIcon = '';
+
+        if (session.solved || session.revealed) {
+          if (isThisCorrect) {
+            btnClass += 'border-emerald-500 bg-emerald-50/90 text-emerald-950 shadow-sm ';
+            badgeClass += 'bg-emerald-600 text-white ';
+            rightIcon = `<span class="ml-auto shrink-0 w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>`;
+          } else if (isThisSelected) {
+            btnClass += 'border-rose-400 bg-rose-50/70 text-rose-900 opacity-80 ';
+            badgeClass += 'bg-rose-500 text-white ';
+            rightIcon = `<span class="ml-auto shrink-0 w-7 h-7 rounded-full bg-rose-500 text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </span>`;
+          } else {
+            btnClass += 'border-slate-200 bg-slate-50/50 text-slate-500 opacity-65 ';
+            badgeClass += 'bg-slate-200 text-slate-600 ';
+          }
+        } else {
+          if (isThisSelected) {
+            // Đã chọn sai trước đó, vẫn cho phép chọn lại
+            btnClass += 'border-rose-500 bg-rose-50 text-rose-950 ';
+            badgeClass += 'bg-rose-600 text-white ';
+            rightIcon = `<span class="ml-auto shrink-0 w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </span>`;
+          } else {
+            btnClass += 'border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/40 text-slate-800 cursor-pointer ';
+            badgeClass += 'bg-slate-100 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white ';
+          }
+        }
+
+        const disabledAttr = (session.solved || session.revealed) ? 'disabled' : '';
+
+        return `
+          <button onclick="selectPracticeOption(${q.id}, ${origIdx})" ${disabledAttr} class="${btnClass}">
+            <span class="${badgeClass}">${letter}</span>
+            <span class="text-sm sm:text-base leading-relaxed pt-0.5">${optionText}</span>
+            ${rightIcon}
+          </button>
+        `;
+      }).join('');
+
+      // Thông báo khi chọn sai (chưa mở đáp án)
+      let wrongAlertHTML = '';
+      if (!session.solved && !session.revealed && session.selectedOriginalIdx !== null) {
+        wrongAlertHTML = `
+          <div class="mt-4 p-4 rounded-2xl bg-rose-50 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fade-up">
+            <div class="flex items-center gap-2.5 text-rose-800 text-xs sm:text-sm font-medium">
+              <span class="text-lg">❌</span>
+              <span>Chưa chính xác! Bạn có thể chọn lại đáp án khác hoặc xem lời giải ngay.</span>
+            </div>
+            <button onclick="revealPracticeAnswer(${q.id})" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shrink-0 transition shadow-xs">
+              Hiện đáp án & Giải thích
+            </button>
+          </div>
+        `;
+      }
+
+      // Khung Giải thích chi tiết (tự động mở khi chọn ĐÚNG hoặc bấm Hiện đáp án)
+      let explanationHTML = '';
+      if (session.solved || session.revealed) {
+        const correctDisplayIdx = optionOrder.indexOf(q.correct);
+        const correctLetter = LETTERS[correctDisplayIdx];
+        const headerBadge = session.solved
+          ? `<span class="inline-flex items-center gap-1.5 text-emerald-700 font-bold text-sm sm:text-base">
+               <span class="text-lg">🎉</span> Chính xác! Đáp án đúng là ${correctLetter}
+             </span>`
+          : `<span class="inline-flex items-center gap-1.5 text-indigo-700 font-bold text-sm sm:text-base">
+               <span class="text-lg">💡</span> Đáp án đúng là ${correctLetter}
+             </span>`;
+
+        explanationHTML = `
+          <div class="mt-5 p-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50/70 border border-emerald-200/90 space-y-2 animate-fade-up">
+            <div class="flex items-center justify-between">
+              ${headerBadge}
+            </div>
+            <div class="text-xs sm:text-sm text-slate-700 leading-relaxed pt-1 border-t border-emerald-200/60">
+              <strong class="text-emerald-900">Giải thích chi tiết:</strong> ${q.explanation}
+            </div>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Câu ${q.id}/100</span>
+            ${partBadge}
+            ${statusBadge}
+          </div>
+
+          <button onclick="toggleStar(${q.id})" class="px-3 py-1.5 rounded-xl text-xs font-semibold border transition inline-flex items-center gap-1.5 ${
+            isStarred
+              ? 'bg-amber-50 border-amber-300 text-amber-800'
+              : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+          }">
+            <svg class="w-4 h-4 ${isStarred ? 'text-amber-500 fill-amber-400' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+            </svg>
+            <span>${isStarred ? 'Đã đánh dấu' : 'Đánh dấu sao'}</span>
+          </button>
+        </div>
+
+        <div class="py-5">
+          <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">${q.label}</p>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">${q.question}</h2>
+        </div>
+
+        <div class="space-y-3">
+          ${optionsHTML}
+        </div>
+
+        ${wrongAlertHTML}
+        ${explanationHTML}
+      `;
+
+      renderQuestionGrids();
+    }
+
+    function selectPracticeOption(questionId, originalOptionIdx) {
+      const q = QUESTIONS_DATA.find(item => item.id === questionId);
+      if (!q) return;
+
+      const currentSession = state.sessionSelections[questionId] || { selectedOriginalIdx: null, solved: false, revealed: false };
+      if (currentSession.solved || currentSession.revealed) return;
+
+      const isCorrect = originalOptionIdx === q.correct;
+      playFeedbackTone(isCorrect);
+
+      if (isCorrect) {
+        state.sessionSelections[questionId] = {
+          selectedOriginalIdx: originalOptionIdx,
+          solved: true,
+          revealed: false
+        };
+        if (!progress.correctIds.includes(questionId)) {
+          progress.correctIds.push(questionId);
+        }
+        saveProgress();
+      } else {
+        state.sessionSelections[questionId] = {
+          selectedOriginalIdx: originalOptionIdx,
+          solved: false,
+          revealed: false
+        };
+        if (!progress.everWrongIds.includes(questionId)) {
+          progress.everWrongIds.push(questionId);
+        }
+        saveProgress();
+      }
+
+      renderPracticeView();
+    }
+
+    function revealPracticeAnswer(questionId) {
+      const prev = state.sessionSelections[questionId] || { selectedOriginalIdx: null };
+      state.sessionSelections[questionId] = {
+        selectedOriginalIdx: prev.selectedOriginalIdx,
+        solved: false,
+        revealed: true
+      };
+      if (!progress.everWrongIds.includes(questionId)) {
+        progress.everWrongIds.push(questionId);
+      }
+      saveProgress();
+      renderPracticeView();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderPracticeView();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.filteredQuestions.length - 1) {
+        state.currentIndex++;
+        renderPracticeView();
+      }
+    }
+
+    function jumpToQuestionById(id, closeMobile = false) {
+      if (state.mode !== 'practice') {
+        switchMode('practice');
+      }
+      let idx = state.filteredQuestions.findIndex(q => q.id === id);
+      if (idx === -1) {
+        // Nếu câu hỏi không nằm trong bộ lọc hiện tại thì tự động chuyển về 'all'
+        state.topicFilter = 'all';
+        state.searchQuery = '';
+        document.getElementById('searchInput').value = '';
+        document.getElementById('clearSearchBtn').classList.add('hidden');
+        updateFilterButtonsUI();
+        applyFilters(id);
+      } else {
+        state.currentIndex = idx;
+        renderPracticeView();
+      }
+
+      if (closeMobile) {
+        toggleMobileDrawer();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpToNextUnanswered() {
+      if (state.filteredQuestions.length === 0) return;
+      const total = state.filteredQuestions.length;
+      for (let offset = 1; offset <= total; offset++) {
+        const checkIdx = (state.currentIndex + offset) % total;
+        const candidate = state.filteredQuestions[checkIdx];
+        if (!progress.correctIds.includes(candidate.id)) {
+          state.currentIndex = checkIdx;
+          renderPracticeView();
+          return;
+        }
+      }
+      showToast('🎉', 'Chúc mừng! Bạn đã làm đúng tất cả câu hỏi trong danh sách này.');
+    }
+
+    function toggleStar(id) {
+      const idx = progress.starredIds.indexOf(id);
+      if (idx >= 0) {
+        progress.starredIds.splice(idx, 1);
+        showToast('☆', `Đã bỏ đánh dấu sao Câu ${id}`);
+      } else {
+        progress.starredIds.push(id);
+        showToast('⭐', `Đã đánh dấu sao Câu ${id} để ôn tập trung`);
+      }
+      saveProgress();
+      if (state.mode === 'practice') renderPracticeView();
+      if (state.mode === 'cram') renderCramView();
+    }
+
+    function toggleShuffleQuestions() {
+      state.shuffleQuestions = !state.shuffleQuestions;
+      const btn = document.getElementById('btnShuffleQ');
+      btn.classList.toggle('bg-indigo-50', state.shuffleQuestions);
+      btn.classList.toggle('border-indigo-300', state.shuffleQuestions);
+      btn.classList.toggle('text-indigo-700', state.shuffleQuestions);
+
+      const currentQ = state.filteredQuestions[state.currentIndex];
+      applyFilters(currentQ ? currentQ.id : null);
+      showToast('🔀', state.shuffleQuestions ? 'Đã bật trộn thứ tự câu hỏi' : 'Đã khôi phục thứ tự câu gốc');
+    }
+
+    function toggleShuffleOptions() {
+      state.shuffleOptions = !state.shuffleOptions;
+      state.shuffledOptionMaps = {};
+      const btn = document.getElementById('btnShuffleOpt');
+      btn.classList.toggle('bg-indigo-50', state.shuffleOptions);
+      btn.classList.toggle('border-indigo-300', state.shuffleOptions);
+      btn.classList.toggle('text-indigo-700', state.shuffleOptions);
+
+      renderPracticeView();
+      showToast('🎲', state.shuffleOptions ? 'Đã bật xáo trộn vị trí A, B, C, D' : 'Đã đặt lại thứ tự đáp án chuẩn');
+    }
+
+    // =========================================================================
+    // 6. CHẾ ĐỘ 2: THI THỬ BẤM GIỜ (MOCK EXAM)
+    // =========================================================================
+    function startMockExam(count, minutes) {
+      // Lấy cân đối từ Phần 1 và Phần 2
+      const part1Pool = shuffleArray(QUESTIONS_DATA.filter(q => q.part === 1));
+      const part2Pool = shuffleArray(QUESTIONS_DATA.filter(q => q.part === 2));
+      const half = Math.floor(count / 2);
+
+      const selected = shuffleArray([
+        ...part1Pool.slice(0, half),
+        ...part2Pool.slice(0, count - half)
+      ]).map(q => ({
+        ...q,
+        optionOrder: shuffleArray([0, 1, 2, 3])
+      }));
+
+      state.exam = {
+        active: true,
+        questions: selected,
+        answers: {},
+        timeLeft: minutes * 60,
+        timerInterval: null
+      };
+
+      document.getElementById('examSetup').classList.add('hidden');
+      document.getElementById('examResult').classList.add('hidden');
+      document.getElementById('examActive').classList.remove('hidden');
+      document.getElementById('examTotalCount').textContent = count;
+      document.getElementById('examAnsweredCount').textContent = '0';
+
+      renderExamQuestions();
+      updateExamTimerDisplay();
+
+      state.exam.timerInterval = setInterval(() => {
+        state.exam.timeLeft--;
+        updateExamTimerDisplay();
+        if (state.exam.timeLeft <= 0) {
+          clearInterval(state.exam.timerInterval);
+          submitMockExam();
+        }
+      }, 1000);
+    }
+
+    function updateExamTimerDisplay() {
+      const mins = Math.floor(Math.max(0, state.exam.timeLeft) / 60);
+      const secs = Math.max(0, state.exam.timeLeft) % 60;
+      document.getElementById('examTimer').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderExamQuestions() {
+      const container = document.getElementById('examQuestionsList');
+      container.innerHTML = state.exam.questions.map((q, idx) => {
+        const selectedOrig = state.exam.answers[idx];
+        const optionsHTML = q.optionOrder.map((origIdx, dispIdx) => {
+          const isChecked = selectedOrig === origIdx;
+          return `
+            <button onclick="selectExamOption(${idx}, ${origIdx})" class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-start gap-3 ${
+              isChecked
+                ? 'border-indigo-600 bg-indigo-50/70 text-indigo-950 font-medium'
+                : 'border-slate-200 hover:border-slate-300 bg-white text-slate-700'
+            }">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+                isChecked ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-600'
+              }">${LETTERS[dispIdx]}</span>
+              <span class="text-sm leading-relaxed pt-0.5">${q.options[origIdx]}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3.5">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-bold">Câu ${idx + 1}</span>
+              <span class="text-xs text-slate-400">Ngân hàng: #${q.id}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">${q.question}</h3>
+            <div class="space-y-2">${optionsHTML}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectExamOption(examIdx, origIdx) {
+      state.exam.answers[examIdx] = origIdx;
+      document.getElementById('examAnsweredCount').textContent = Object.keys(state.exam.answers).length;
+      renderExamQuestions();
+    }
+
+    function confirmCancelExam() {
+      openModal(
+        'Hủy bài thi thử?',
+        'Kết quả bài thi hiện tại sẽ không được lưu. Bạn muốn thoát chứ?',
+        () => {
+          clearInterval(state.exam.timerInterval);
+          state.exam.active = false;
+          document.getElementById('examActive').classList.add('hidden');
+          document.getElementById('examSetup').classList.remove('hidden');
+        }
+      );
+    }
+
+    function confirmSubmitExam() {
+      const answered = Object.keys(state.exam.answers).length;
+      const total = state.exam.questions.length;
+      const msg = answered < total
+        ? `Bạn mới làm ${answered}/${total} câu. Bạn có chắc chắn muốn nộp bài ngay bây giờ?`
+        : `Bạn đã hoàn thành ${total}/${total} câu. Nộp bài để xem điểm số và lời giải chi tiết?`;
+
+      openModal('Nộp bài thi thử', msg, submitMockExam);
+    }
+
+    function submitMockExam() {
+      clearInterval(state.exam.timerInterval);
+      state.exam.active = false;
+
+      let correctCount = 0;
+      const reviewItems = [];
+
+      state.exam.questions.forEach((q, idx) => {
+        const userAns = state.exam.answers[idx];
+        const isRight = userAns === q.correct;
+        if (isRight) {
+          correctCount++;
+          if (!progress.correctIds.includes(q.id)) progress.correctIds.push(q.id);
+        } else {
+          if (!progress.everWrongIds.includes(q.id)) progress.everWrongIds.push(q.id);
+          reviewItems.push({ q, examIndex: idx + 1, userAns });
+        }
+      });
+
+      saveProgress();
+
+      const total = state.exam.questions.length;
+      const score10 = ((correctCount / total) * 10).toFixed(2);
+      const passed = parseFloat(score10) >= 5.0;
+
+      document.getElementById('examActive').classList.add('hidden');
+      const resultBox = document.getElementById('examResult');
+      resultBox.classList.remove('hidden');
+
+      const wrongListHTML = reviewItems.length === 0
+        ? `<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center text-emerald-800 font-semibold">
+             🏆 Xuất sắc! Bạn trả lời đúng tuyệt đối 100% câu hỏi trong đề thi!
+           </div>`
+        : reviewItems.map(({ q, examIndex, userAns }) => {
+            const userDispIdx = userAns !== undefined ? q.optionOrder.indexOf(userAns) : -1;
+            const correctDispIdx = q.optionOrder.indexOf(q.correct);
+            const userText = userAns !== undefined
+              ? `${LETTERS[userDispIdx]}. ${q.options[userAns]}`
+              : 'Chưa chọn đáp án';
+            const correctText = `${LETTERS[correctDispIdx]}. ${q.options[q.correct]}`;
+
+            return `
+              <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Câu ${examIndex} trong đề (Câu #${q.id})</span>
+                  <button onclick="toggleStar(${q.id})" class="text-xs font-semibold text-amber-700 hover:underline">⭐ Đánh dấu ôn lại</button>
+                </div>
+                <p class="text-sm sm:text-base font-bold text-slate-900">${q.question}</p>
+                <div class="space-y-1.5 text-xs sm:text-sm">
+                  <div class="p-2.5 rounded-xl bg-rose-50 text-rose-800 border border-rose-200/70">
+                    <strong>Bạn chọn:</strong> ${userText}
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-emerald-50 text-emerald-900 border border-emerald-200/70">
+                    <strong>Đáp án đúng:</strong> ${correctText}
+                  </div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 text-xs sm:text-sm text-slate-700 border border-slate-200/80">
+                  <strong class="text-slate-900">Giải thích:</strong> ${q.explanation}
+                </div>
+              </div>
+            `;
+          }).join('');
+
+      resultBox.innerHTML = `
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-full ${passed ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'} text-2xl font-extrabold">
+            ${score10}
+          </div>
+          <div>
+            <h2 class="text-xl font-bold text-slate-900">${passed ? 'Chúc mừng bạn đã đạt yêu cầu!' : 'Cần ôn tập thêm trước khi thi!'}</h2>
+            <p class="text-sm text-slate-600 mt-1">Bạn trả lời đúng <strong class="text-emerald-600">${correctCount}/${total}</strong> câu hỏi (Thang điểm 10: <strong>${score10}/10</strong>)</p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button onclick="resetExamToSetup()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition">
+              Làm đề thi mới
+            </button>
+            <button onclick="switchMode('practice')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition">
+              Quay lại luyện từng câu
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-base font-bold text-slate-900 px-1">Xem lại các câu làm sai (${reviewItems.length} câu)</h3>
+          ${wrongListHTML}
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetExamToSetup() {
+      document.getElementById('examResult').classList.add('hidden');
+      document.getElementById('examSetup').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 7. CHẾ ĐỘ 3: BẢNG ÔN CẤP TỐC (CRAM MODE)
+    // =========================================================================
+    function renderCramView() {
+      const listEl = document.getElementById('cramList');
+      document.getElementById('cramCount').textContent = state.filteredQuestions.length;
+
+      if (state.filteredQuestions.length === 0) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">Không có câu hỏi nào khớp với bộ lọc hiện tại.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.filteredQuestions.map(q => {
+        const isStarred = progress.starredIds.includes(q.id);
+        const correctLetter = LETTERS[q.correct];
+        const correctText = q.options[q.correct];
+
+        const answerBlock = state.cramRevealAnswers
+          ? `<div class="mt-3 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 space-y-1.5">
+               <div class="text-xs sm:text-sm font-bold text-emerald-800">✓ Đáp án ${correctLetter}: ${correctText}</div>
+               <div class="text-xs text-slate-600 leading-relaxed"><strong>Giải thích:</strong> ${q.explanation}</div>
+             </div>`
+          : `<details class="mt-3 group">
+               <summary class="cursor-pointer text-xs font-semibold text-indigo-600 hover:text-indigo-700 select-none">
+                 👁️ Bấm để xem đáp án & giải thích
+               </summary>
+               <div class="mt-2 p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 space-y-1.5">
+                 <div class="text-xs sm:text-sm font-bold text-emerald-800">✓ Đáp án ${correctLetter}: ${correctText}</div>
+                 <div class="text-xs text-slate-600 leading-relaxed"><strong>Giải thích:</strong> ${q.explanation}</div>
+               </div>
+             </details>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">#${q.id}</span>
+                <span class="text-xs font-medium text-slate-400">${q.label}</span>
+              </div>
+              <button onclick="toggleStar(${q.id})" class="text-xs font-semibold ${isStarred ? 'text-amber-600' : 'text-slate-400 hover:text-amber-500'}">
+                ${isStarred ? '★ Đã lưu' : '☆ Đánh dấu'}
+              </button>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-2 leading-snug">${q.question}</h3>
+            <ul class="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600">
+              ${q.options.map((opt, i) => `
+                <li class="px-2.5 py-1.5 rounded-lg ${state.cramRevealAnswers && i === q.correct ? 'bg-emerald-100/70 text-emerald-900 font-semibold' : 'bg-slate-50'}">
+                  <strong>${LETTERS[i]}.</strong> ${opt}
+                </li>
+              `).join('')}
+            </ul>
+            ${answerBlock}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleCramReveal() {
+      state.cramRevealAnswers = !state.cramRevealAnswers;
+      const btn = document.getElementById('btnCramReveal');
+      btn.innerHTML = state.cramRevealAnswers
+        ? `<span>🙈 Ẩn đáp án để tự nhẩm</span>`
+        : `<span>👁️ Hiện toàn bộ đáp án</span>`;
+      renderCramView();
+    }
+
+    // =========================================================================
+    // 8. ĐIỀU HƯỚNG TAB, BỘ LỌC, MODAL & PHÍM TẮT
+    // =========================================================================
+    function switchMode(newMode) {
+      state.mode = newMode;
+
+      // Cập nhật kiểu nút Tab
+      ['practice', 'exam', 'cram'].forEach(m => {
+        const el = document.getElementById(`tab-${m}`);
+        if (m === newMode) {
+          el.className = 'mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 shrink-0 bg-indigo-600 text-white shadow-sm';
+        } else {
+          el.className = 'mode-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 shrink-0 bg-slate-100 text-slate-600 hover:bg-slate-200';
+        }
+      });
+
+      // Ẩn/hiện các view
+      document.getElementById('view-practice').classList.toggle('hidden', newMode !== 'practice');
+      document.getElementById('view-exam').classList.toggle('hidden', newMode !== 'exam');
+      document.getElementById('view-cram').classList.toggle('hidden', newMode !== 'cram');
+      document.getElementById('filterBar').classList.toggle('hidden', newMode === 'exam');
+
+      renderCurrentMode();
+    }
+
+    function renderCurrentMode() {
+      if (state.mode === 'practice') renderPracticeView();
+      if (state.mode === 'cram') renderCramView();
+      renderQuestionGrids();
+    }
+
+    function setTopicFilter(topic) {
+      state.topicFilter = topic;
+      updateFilterButtonsUI();
+      applyFilters();
+    }
+
+    function updateFilterButtonsUI() {
+      ['all', 'part1', 'part2', 'review'].forEach(key => {
+        const btn = document.getElementById(`filter-${key}`);
+        if (key === state.topicFilter) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-indigo-50 text-indigo-700 border border-indigo-200 inline-flex items-center gap-1';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold transition bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 inline-flex items-center gap-1';
+        }
+      });
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !val.trim());
+      applyFilters();
+    }
+
+    function clearSearch() {
+      state.searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      applyFilters();
+    }
+
+    function resetFilters() {
+      state.topicFilter = 'all';
+      clearSearch();
+      updateFilterButtonsUI();
+    }
+
+    function toggleMobileDrawer() {
+      const drawer = document.getElementById('mobileDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    // Modal xác nhận tùy chỉnh
+    let modalCallback = null;
+    function openModal(title, message, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      modalCallback = onConfirm;
+      const modal = document.getElementById('customModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('customModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modalCallback = null;
+    }
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      if (typeof modalCallback === 'function') modalCallback();
+      closeModal();
+    });
+
+    function openResetModal() {
+      openModal(
+        'Xóa toàn bộ tiến độ?',
+        'Tất cả lịch sử câu làm đúng, câu làm sai và đánh dấu sao sẽ được đặt lại về 0 để bạn ôn lại từ đầu.',
+        () => {
+          progress = { correctIds: [], everWrongIds: [], starredIds: [], lastQuestionId: 1 };
+          state.sessionSelections = {};
+          saveProgress();
+          applyFilters(1);
+          showToast('🔄', 'Đã đặt lại toàn bộ tiến độ học tập!');
+        }
+      );
+    }
+
+    // Toast thông báo
+    let toastTimeout = null;
+    function showToast(icon, text) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastIcon').textContent = icon;
+      document.getElementById('toastText').textContent = text;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2600);
+    }
+
+    // Phím tắt bàn phím cho chế độ Luyện tập
+    document.addEventListener('keydown', (e) => {
+      if (state.mode !== 'practice') return;
+      if (document.activeElement && ['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+      if (!document.getElementById('customModal').classList.contains('hidden')) return;
+
+      const q = state.filteredQuestions[state.currentIndex];
+      if (!q) return;
+
+      const key = e.key.toLowerCase();
+      const optionOrder = getOptionOrderForQuestion(q.id);
+
+      if (key === 'a' || key === '1') {
+        selectPracticeOption(q.id, optionOrder[0]);
+      } else if (key === 'b' || key === '2') {
+        selectPracticeOption(q.id, optionOrder[1]);
+      } else if (key === 'c' || key === '3') {
+        selectPracticeOption(q.id, optionOrder[2]);
+      } else if (key === 'd' || key === '4') {
+        selectPracticeOption(q.id, optionOrder[3]);
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        e.preventDefault();
+        nextQuestion();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevQuestion();
+      }
+    });
+
+    // Khởi tạo ứng dụng
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      updateStatsUI();
+      applyFilters(progress.lastQuestionId);
+    });
+  </script>
+</body>
+</html>
